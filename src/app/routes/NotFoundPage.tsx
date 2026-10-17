@@ -7,7 +7,7 @@ export function NotFoundPage() {
   const locale = useLocale();
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 px-4 text-center">
+    <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center gap-5 px-4 py-16 text-center">
       <title>{`${t('errors.notFoundTitle')} · ${t('common.siteName')}`}</title>
       <meta name="robots" content="noindex" />
       <Sun className="w-28" />
@@ -16,6 +16,6 @@ export function NotFoundPage() {
       <Link to={`/${locale}`} className={buttonVariants()}>
         {t('errors.backHome')}
       </Link>
-    </main>
+    </div>
   );
 }

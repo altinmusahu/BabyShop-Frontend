@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Outlet, useLoaderData } from 'react-router';
+import { Outlet, ScrollRestoration, useLoaderData } from 'react-router';
 import { IntlProvider } from 'use-intl';
 import { timeZone } from '@/shared/i18n/config';
 import { ToastProvider } from '@/shared/ui';
@@ -15,6 +15,7 @@ export function LocaleLayout() {
   return (
     <IntlProvider locale={locale} messages={messages} timeZone={timeZone}>
       <ToastProvider>
+        <ScrollRestoration />
         <Outlet />
       </ToastProvider>
     </IntlProvider>

@@ -3,7 +3,10 @@ import { preferredLocale } from '@/shared/i18n/config';
 import { AppCrash } from './layouts/AppCrash';
 import { LocaleLayout } from './layouts/LocaleLayout';
 import { localeLoader } from './layouts/localeLoader';
-import { HomePage } from './routes/HomePage';
+import { ShopLayout } from './layouts/ShopLayout';
+import { shopLoader } from './layouts/shopLoader';
+import { HomePage } from './routes/home/HomePage';
+import { homeLoader } from './routes/home/homeLoader';
 import { NotFoundPage } from './routes/NotFoundPage';
 import { RouteError } from './routes/RouteError';
 
@@ -36,9 +39,16 @@ export const router = createBrowserRouter([
         // Pathless route so page errors render inside the layout, with translations.
         ErrorBoundary: RouteError,
         children: [
-          { index: true, Component: HomePage },
+          {
+            // Ribbon, header, footer and cart around every shop page.
+            loader: shopLoader,
+            Component: ShopLayout,
+            children: [
+              { index: true, loader: homeLoader, Component: HomePage },
+              { path: '*', Component: NotFoundPage },
+            ],
+          },
           ...devRoutes,
-          { path: '*', Component: NotFoundPage },
         ],
       },
     ],

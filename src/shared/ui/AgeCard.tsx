@@ -15,7 +15,8 @@ type AgeCardProps = Omit<ComponentProps<'button'>, 'aria-pressed' | 'children'> 
   /** Swiss/EU sizes from the API, e.g. `50/56 · 62`. */
   sizeLabel?: string | null;
   tone: AgeTone;
-  selected: boolean;
+  /** Set when the card is a filter toggle; leave out when it is a plain choice. */
+  selected?: boolean;
   illustration?: ReactNode;
 };
 
@@ -36,7 +37,8 @@ export function AgeCard({
       aria-pressed={selected}
       className={cn(
         'relative grid min-h-28 cursor-pointer grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1 rounded-age p-4 text-left sm:p-5',
-        'transition-transform duration-200 ease-bounce hover:-translate-y-1',
+        'transition-transform duration-200 ease-bounce enabled:hover:-translate-y-1',
+        'disabled:cursor-not-allowed disabled:opacity-50 disabled:*:line-through',
         toneClass[tone],
         selected && 'ring-3 ring-encre ring-inset',
         className,

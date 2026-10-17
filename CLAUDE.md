@@ -49,6 +49,13 @@ Import rules (enforced by `eslint-plugin-boundaries`, see `eslint.config.js`):
 - **API:** `api` from `shared/api/client.ts` (typed paths), `unwrap()` throws `ApiError`. Regenerate
   types with `pnpm api:gen` (needs the API running on :5115) and commit `schema.d.ts`. `/api` is proxied
   by Vite in dev. Missing endpoints get an MSW handler in `mocks/handlers.ts` and a line in `docs/api-needs.md`.
+- **Responses:** Swagger has no response schemas yet, so every response goes through
+  `unwrapAs(zodSchema, request)` with a `zod/mini` schema in `features/x/api/schemas.ts`. Routes or
+  parameters the backend lacks are typed in `shared/api/pending.ts` and called with `pendingApi`.
+- **Loaders:** route loaders warm the cache with `queryClient.query(options).catch(…)` (never throw);
+  components read the same data with `useQuery`. Import the app only after MSW has started (main.tsx).
+- **URLs:** build every link with `shared/i18n/paths.ts`. Cross-feature UI is composed in `app/`
+  (e.g. `ProductAddButton` = cart mutation + catalog size picker), never feature → feature cycles.
 - **Errors:** only `userMessage()` in `shared/api/errors.ts` turns failures into text. A 400 shows the
   ProblemDetails `detail`; everything else a translated sentence. Never show status codes.
 - **Money:** CHF, VAT included, decimals from the API. Format only with `formatChf()` → `CHF 24.90`,

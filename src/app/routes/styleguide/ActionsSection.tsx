@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Button, Chip, Heart } from '@/shared/ui';
+import { Badge, Button, Chip, Heart, PlusIcon } from '@/shared/ui';
 import { Demo, Section } from './Section';
 
 const categories = ['Tout', 'Vêtements', 'Sommeil', 'Repas', 'Éveil'];
@@ -55,20 +55,5 @@ export function ActionsSection() {
         <Badge tone="outline">Expiré</Badge>
       </Demo>
     </Section>
-  );
-}
-
-export function PlusIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-    </svg>
   );
 }

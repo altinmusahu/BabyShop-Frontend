@@ -7,7 +7,6 @@ import './styles/globals.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './app/App';
 import { env } from './shared/config/env';
 
 /** In development, MSW answers /api/* until the .NET endpoints exist (VITE_API_MOCKS=true). */
@@ -20,7 +19,10 @@ async function startMocks() {
 const root = document.getElementById('root');
 if (!root) throw new Error('index.html is missing <div id="root">.');
 
-void startMocks().then(() => {
+// The router starts loading data as soon as it is created, so import the app only once the
+// mocks (if any) are listening.
+void startMocks().then(async () => {
+  const { App } = await import('./app/App');
   createRoot(root).render(
     <StrictMode>
       <App />

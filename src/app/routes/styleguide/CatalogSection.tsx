@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { AgeCard, Button, flyHeart, Price, ProductCard, StockNote, useToast } from '@/shared/ui';
-import { PlusIcon } from './ActionsSection';
+import {
+  AgeCard,
+  Button,
+  flyHeart,
+  PlusIcon,
+  Price,
+  ProductCard,
+  StockNote,
+  useToast,
+} from '@/shared/ui';
 import { sampleAges, sampleProducts } from './samples';
 import { Demo, Section } from './Section';
 

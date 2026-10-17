@@ -91,6 +91,23 @@
     }
   }
 
+  /* Hero stickers float, the "Nouveau" seal turns, the ribbon scrolls. */
+  --animate-bob: bob 5s ease-in-out infinite;
+  @keyframes bob {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+
+  --animate-spin-slow: spin 22s linear infinite;
+
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
   --animate-toast-in: toast-in 300ms var(--ease-bounce);
   @keyframes toast-in {
     from {

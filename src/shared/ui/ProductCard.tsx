@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cn } from '@/shared/lib/cn';
 import { Badge } from './Badge';
+import { Heart } from './motifs/Heart';
 import { Price } from './Price';
 import { StockNote } from './StockNote';
 import { Sticker } from './Sticker';
@@ -10,7 +11,7 @@ type ProductCardProps = {
   productId: string;
   href: string;
   name: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string } | null;
   /** Ages in the eyebrow, e.g. `0–3 · 3–6 mois`. */
   ages: string;
   amount: number;
@@ -48,18 +49,22 @@ export function ProductCard({
             {badge}
           </Badge>
         )}
-        <Sticker
-          src={image.src}
-          alt={image.alt}
-          tiltSeed={productId}
-          className="absolute inset-0 m-auto size-[68%] transition-transform duration-500 ease-bounce group-hover:scale-105"
-        />
+        {image ? (
+          <Sticker
+            src={image.src}
+            alt={image.alt}
+            tiltSeed={productId}
+            className="absolute inset-0 m-auto size-[68%] transition-transform duration-500 ease-bounce group-hover:scale-105"
+          />
+        ) : (
+          <Heart className="absolute inset-0 m-auto text-[3rem] text-peche" />
+        )}
       </div>
 
       <div className="grid grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1 px-1">
         <div className="flex min-w-0 flex-col gap-1">
           <p className="eyebrow text-deep">{ages}</p>
-          <h3 className="text-heading font-medium">
+          <h3 className="text-heading font-medium [overflow-wrap:anywhere] hyphens-auto">
             <Link
               to={href}
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-deep"
