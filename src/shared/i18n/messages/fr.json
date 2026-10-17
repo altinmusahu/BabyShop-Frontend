@@ -1,0 +1,58 @@
+{
+  "common": {
+    "siteName": "babyin shop",
+    "logoAlt": "babyin shop, accueil",
+    "close": "Fermer",
+    "loading": "Un instant…",
+    "notifications": "Notifications"
+  },
+  "errors": {
+    "generic": "Oups, cela n’a pas fonctionné. Réessayez dans un instant.",
+    "network": "Pas de connexion pour le moment. Vérifiez votre réseau et réessayez.",
+    "unauthorized": "Connectez-vous pour continuer.",
+    "notFoundTitle": "Cette page s’est cachée",
+    "notFoundBody": "Elle a peut-être changé d’adresse. La boutique, elle, est toujours là.",
+    "backHome": "Retour à la boutique",
+    "crashTitle": "Oups, la page a trébuché",
+    "reload": "Recharger la page"
+  },
+  "forms": {
+    "required": "Ce champ nous manque encore.",
+    "email": "Vérifiez le @ et le domaine.",
+    "postalCode": "Un code postal suisse a 4 chiffres.",
+    "phone": "Indiquez un numéro qui commence par +41 ou 0."
+  },
+  "price": {
+    "now": "Prix actuel",
+    "before": "Prix habituel"
+  },
+  "quantity": {
+    "decrease": "Retirer un",
+    "increase": "Ajouter un"
+  },
+  "product": {
+    "add": "Ajouter {name} au panier",
+    "addedToCart": "{name} est dans votre panier",
+    "fewLeft": "Plus que {count}",
+    "backSoon": "Bientôt de retour"
+  },
+  "cart": {
+    "freeShippingRemaining": "Plus que {amount} pour la livraison offerte",
+    "freeShippingReached": "La livraison est offerte"
+  },
+  "vouchers": {
+    "balance": "{balance} restants sur {initial}",
+    "expires": "Valable jusqu’au {date}",
+    "noExpiry": "Sans date limite",
+    "status": {
+      "Active": "Actif",
+      "Depleted": "Utilisé",
+      "Expired": "Expiré",
+      "Cancelled": "Annulé"
+    }
+  },
+  "home": {
+    "title": "Tout le doux pour bébé.",
+    "soon": "La boutique ouvre bientôt ses portes."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "common": {
+    "siteName": "babyin shop",
+    "logoAlt": "babyin shop, pagina iniziale",
+    "close": "Chiudi",
+    "loading": "Un attimo…",
+    "notifications": "Notifiche"
+  },
+  "errors": {
+    "generic": "Ops, non ha funzionato. Riprovi tra un attimo.",
+    "network": "Al momento non c’è connessione. Controlli la rete e riprovi.",
+    "unauthorized": "Acceda per continuare.",
+    "notFoundTitle": "Questa pagina si è nascosta",
+    "notFoundBody": "Forse ha cambiato indirizzo. Il negozio però è sempre qui.",
+    "backHome": "Torna al negozio",
+    "crashTitle": "Ops, la pagina è inciampata",
+    "reload": "Ricarica la pagina"
+  },
+  "forms": {
+    "required": "Ci manca ancora questo campo.",
+    "email": "Controlli la @ e il dominio.",
+    "postalCode": "Un NPA svizzero ha 4 cifre.",
+    "phone": "Indichi un numero che inizia con +41 o 0."
+  },
+  "price": {
+    "now": "Prezzo attuale",
+    "before": "Prezzo abituale"
+  },
+  "quantity": {
+    "decrease": "Togli uno",
+    "increase": "Aggiungi uno"
+  },
+  "product": {
+    "add": "Aggiungi {name} al carrello",
+    "addedToCart": "{name} è nel suo carrello",
+    "fewLeft": "Solo {count}",
+    "backSoon": "Presto di nuovo disponibile"
+  },
+  "cart": {
+    "freeShippingRemaining": "Ancora {amount} per la consegna gratuita",
+    "freeShippingReached": "La consegna è gratuita"
+  },
+  "vouchers": {
+    "balance": "{balance} rimanenti su {initial}",
+    "expires": "Valido fino al {date}",
+    "noExpiry": "Senza scadenza",
+    "status": {
+      "Active": "Attivo",
+      "Depleted": "Utilizzato",
+      "Expired": "Scaduto",
+      "Cancelled": "Annullato"
+    }
+  },
+  "home": {
+    "title": "Tutta la dolcezza per il bebè.",
+    "soon": "Il negozio apre presto le sue porte."
+  }
+}

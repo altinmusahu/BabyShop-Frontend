@@ -1,0 +1,58 @@
+{
+  "common": {
+    "siteName": "babyin shop",
+    "logoAlt": "babyin shop, Startseite",
+    "close": "Schliessen",
+    "loading": "Einen Moment…",
+    "notifications": "Mitteilungen"
+  },
+  "errors": {
+    "generic": "Hoppla, das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
+    "network": "Gerade keine Verbindung. Prüfen Sie Ihr Netz und versuchen Sie es erneut.",
+    "unauthorized": "Melden Sie sich an, um fortzufahren.",
+    "notFoundTitle": "Diese Seite hat sich versteckt",
+    "notFoundBody": "Vielleicht ist sie umgezogen. Der Shop ist aber immer noch da.",
+    "backHome": "Zurück zum Shop",
+    "crashTitle": "Hoppla, die Seite ist gestolpert",
+    "reload": "Seite neu laden"
+  },
+  "forms": {
+    "required": "Dieses Feld fehlt uns noch.",
+    "email": "Prüfen Sie das @ und die Domain.",
+    "postalCode": "Eine Schweizer Postleitzahl hat 4 Ziffern.",
+    "phone": "Geben Sie eine Nummer an, die mit +41 oder 0 beginnt."
+  },
+  "price": {
+    "now": "Aktueller Preis",
+    "before": "Bisheriger Preis"
+  },
+  "quantity": {
+    "decrease": "Eins weniger",
+    "increase": "Eins mehr"
+  },
+  "product": {
+    "add": "{name} in den Warenkorb legen",
+    "addedToCart": "{name} liegt in Ihrem Warenkorb",
+    "fewLeft": "Nur noch {count}",
+    "backSoon": "Bald wieder da"
+  },
+  "cart": {
+    "freeShippingRemaining": "Noch {amount} bis zur Gratislieferung",
+    "freeShippingReached": "Die Lieferung ist gratis"
+  },
+  "vouchers": {
+    "balance": "{balance} übrig von {initial}",
+    "expires": "Gültig bis {date}",
+    "noExpiry": "Ohne Ablaufdatum",
+    "status": {
+      "Active": "Aktiv",
+      "Depleted": "Aufgebraucht",
+      "Expired": "Abgelaufen",
+      "Cancelled": "Storniert"
+    }
+  },
+  "home": {
+    "title": "Alles Weiche fürs Baby.",
+    "soon": "Der Shop öffnet bald seine Türen."
+  }
+}

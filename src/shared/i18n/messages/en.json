@@ -1,0 +1,58 @@
+{
+  "common": {
+    "siteName": "babyin shop",
+    "logoAlt": "babyin shop, home",
+    "close": "Close",
+    "loading": "One moment…",
+    "notifications": "Notifications"
+  },
+  "errors": {
+    "generic": "Oops, that didn’t work. Please try again in a moment.",
+    "network": "No connection right now. Check your network and try again.",
+    "unauthorized": "Please log in to continue.",
+    "notFoundTitle": "This page is hiding",
+    "notFoundBody": "It may have moved. The shop is still right here.",
+    "backHome": "Back to the shop",
+    "crashTitle": "Oops, the page tripped up",
+    "reload": "Reload the page"
+  },
+  "forms": {
+    "required": "We still need this one.",
+    "email": "Check the @ and the domain.",
+    "postalCode": "A Swiss postcode has 4 digits.",
+    "phone": "Enter a number starting with +41 or 0."
+  },
+  "price": {
+    "now": "Current price",
+    "before": "Usual price"
+  },
+  "quantity": {
+    "decrease": "Remove one",
+    "increase": "Add one"
+  },
+  "product": {
+    "add": "Add {name} to cart",
+    "addedToCart": "{name} is in your cart",
+    "fewLeft": "Only {count} left",
+    "backSoon": "Back soon"
+  },
+  "cart": {
+    "freeShippingRemaining": "{amount} more for free delivery",
+    "freeShippingReached": "Delivery is free"
+  },
+  "vouchers": {
+    "balance": "{balance} left of {initial}",
+    "expires": "Valid until {date}",
+    "noExpiry": "No expiry date",
+    "status": {
+      "Active": "Active",
+      "Depleted": "Used up",
+      "Expired": "Expired",
+      "Cancelled": "Cancelled"
+    }
+  },
+  "home": {
+    "title": "All things soft for baby.",
+    "soon": "The shop opens its doors soon."
+  }
+}
