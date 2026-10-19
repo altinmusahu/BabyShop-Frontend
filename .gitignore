@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+
+# Tests
+coverage
+test-results
+playwright-report
+blob-report
+
+# Local environment (.env.development and .env.example are committed)
+*.local
+
+# Logs
+*.log
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+.env*
