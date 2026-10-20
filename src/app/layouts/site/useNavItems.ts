@@ -1,24 +1,33 @@
 import { useQuery } from '@tanstack/react-query';
+import { useLocation } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
 import { catalogQueries } from '@/features/catalog';
-import { homeWithFilters, paths } from '@/shared/i18n/paths';
+import { paths } from '@/shared/i18n/paths';
 
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; current: boolean; accent: boolean };
 
-/**
- * Main navigation: the categories from the API, then the birth list. Categories open the home
- * grid filtered until category pages exist (they will link to `paths.category`).
- */
+/** Main navigation: the categories from the API (gifts in Cœur), then the birth list. */
 export function useNavItems(): NavItem[] {
   const t = useTranslations('site');
   const locale = useLocale();
+  const { pathname } = useLocation();
   const { data: categories = [] } = useQuery(catalogQueries.categories(locale));
 
   return [
-    ...categories.map((category) => ({
-      href: homeWithFilters(locale, { categorie: category.slug }),
-      label: category.name,
-    })),
-    { href: paths.birthList(locale), label: t('birthList') },
+    ...categories.map((category) => {
+      const href = paths.category(locale, category.slug);
+      return {
+        href,
+        label: category.name,
+        current: pathname === href,
+        accent: category.slug === 'cadeaux',
+      };
+    }),
+    {
+      href: paths.birthList(locale),
+      label: t('birthList'),
+      current: pathname.startsWith(paths.birthList(locale)),
+      accent: false,
+    },
   ];
 }

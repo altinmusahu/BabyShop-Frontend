@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
 import { BagIcon, Sheet, SheetContent, SheetTrigger } from '@/shared/ui';
-import { useCart } from '../hooks/useCart';
+import { useCartCount } from '../hooks/useCart';
 import { CartFooter } from './CartFooter';
 import { CartPanel } from './CartPanel';
 
@@ -10,15 +10,14 @@ import { CartPanel } from './CartPanel';
  */
 export function CartButton() {
   const t = useTranslations('cart');
-  const { cart } = useCart();
-  const count = cart?.items.reduce((sum, line) => sum + line.quantity, 0) ?? 0;
+  const count = useCartCount();
 
   return (
     <Sheet>
       <SheetTrigger
         data-cart-target
         aria-label={t('open', { count })}
-        className="relative grid size-12 cursor-pointer place-items-center rounded-full bg-deep text-white transition-transform hover:-translate-y-px"
+        className="relative grid size-12 cursor-pointer place-items-center rounded-full bg-encre text-white transition-transform hover:-translate-y-px"
       >
         <BagIcon />
         {count > 0 && (

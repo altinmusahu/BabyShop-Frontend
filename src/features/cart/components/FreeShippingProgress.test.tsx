@@ -12,6 +12,6 @@ describe('FreeShippingProgress', () => {
 
   it('celebrates once delivery is free', () => {
     renderWithProviders(<FreeShippingProgress subtotal={80} threshold={80} />);
-    expect(screen.getByText('La livraison est offerte')).toBeInTheDocument();
+    expect(screen.getByText('Bravo, la livraison est offerte !')).toBeInTheDocument();
   });
 });

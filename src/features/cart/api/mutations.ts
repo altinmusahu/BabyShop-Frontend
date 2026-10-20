@@ -6,11 +6,16 @@ import { queryKeys } from '@/shared/api/keys';
 import { cartIdStore } from '../lib/cartIdStore';
 import { createdSchema, type Cart, type CartLine } from './schemas';
 
-async function addItem(cartId: string, productVariantId: string, quantity: number) {
+type AddItem = { variantId: string; quantity?: number; giftListItemId?: string | null };
+
+async function addItem(
+  cartId: string,
+  { variantId, quantity = 1, giftListItemId = null }: AddItem,
+) {
   await unwrap(
     api.POST('/api/carts/{id}/items', {
       params: { path: { id: cartId } },
-      body: { productVariantId, quantity, giftListItemId: null },
+      body: { productVariantId: variantId, quantity, giftListItemId },
     }),
   );
 }
@@ -23,27 +28,88 @@ async function createCart(): Promise<string> {
   return id;
 }
 
-/** Adds a variant; creates the guest cart on the first add, or again if the old one is gone. */
+/** Adds to the cart; creates the guest cart on the first add, or again if the old one is gone. */
+export async function addToCart(item: AddItem): Promise<void> {
+  const cartId = cartIdStore.get();
+  if (cartId) {
+    try {
+      await addItem(cartId, item);
+      return;
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) throw error;
+    }
+  }
+  // Publish the new id only once it holds the item: the cart query then fetches it filled,
+  // instead of racing an empty fetch against the add.
+  const newCartId = await createCart();
+  await addItem(newCartId, item);
+  cartIdStore.set(newCartId);
+}
+
+/** Adds a variant (a gift from a birth list carries its list item). */
 export function useAddToCart() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ variantId, quantity = 1 }: { variantId: string; quantity?: number }) => {
-      const cartId = cartIdStore.get();
-      if (cartId) {
-        try {
-          await addItem(cartId, variantId, quantity);
-          return;
-        } catch (error) {
-          if (!(error instanceof ApiError && error.status === 404)) throw error;
-        }
-      }
-      // Publish the new id only once it holds the item: the cart query then fetches it filled,
-      // instead of racing an empty fetch against the add.
-      const newCartId = await createCart();
-      await addItem(newCartId, variantId, quantity);
-      cartIdStore.set(newCartId);
+    mutationFn: addToCart,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
+  });
+}
+
+/**
+ * Adds several variants one after the other ("Racheter", "Tout ajouter au panier"). Resolves with
+ * how many were added; stops at the first refusal so the customer hears why.
+ */
+export function useAddManyToCart() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (items: AddItem[]) => {
+      for (const item of items) await addToCart(item);
+      return items.length;
     },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
+  });
+}
+
+/** Applies a promotion code; a 400 says why a code does not work. */
+export function useApplyCoupon() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ cartId, code }: { cartId: string; code: string }) =>
+      unwrap(
+        pendingApi.PUT('/api/carts/{id}/coupon', {
+          params: { path: { id: cartId } },
+          body: { code },
+        }),
+      ),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
+  });
+}
+
+export function useRemoveCoupon() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ cartId }: { cartId: string }) =>
+      unwrap(pendingApi.DELETE('/api/carts/{id}/coupon', { params: { path: { id: cartId } } })),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
+  });
+}
+
+/** Gift wrap with a hand-written card; its price comes back in the quote. */
+export function useSetGiftWrap() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ cartId, enabled }: { cartId: string; enabled: boolean }) =>
+      unwrap(
+        pendingApi.PUT('/api/carts/{id}/gift-wrap', {
+          params: { path: { id: cartId } },
+          body: { enabled },
+        }),
+      ),
     onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
   });
 }

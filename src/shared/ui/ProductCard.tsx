@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cn } from '@/shared/lib/cn';
+import { tintClass, type Tint } from '@/shared/lib/tint';
 import { Badge } from './Badge';
 import { Heart } from './motifs/Heart';
 import { Price } from './Price';
@@ -16,8 +17,14 @@ type ProductCardProps = {
   ages: string;
   amount: number;
   compareAtAmount?: number | null | undefined;
-  /** Highlight such as "Coton bio", shown top-left on Cœur. */
+  /** Highlight such as "Coton bio" or "Nouveau", shown top-left. */
   badge?: string | null;
+  /** Cœur for news and offers, white for quieter facts ("Lot", "Lavable 40°"). */
+  badgeTone?: 'coeur' | 'neutral';
+  /** Pastel panel behind the sticker (stable per product, see `productTint`). */
+  tint?: Tint;
+  /** The wishlist heart, top-right (wishlist feature). */
+  favorite?: ReactNode;
   available?: number;
   /** The round `+` (cart feature): adds the default variant or opens the size picker. */
   action?: ReactNode;
@@ -25,7 +32,7 @@ type ProductCardProps = {
 };
 
 /**
- * Product tile: tint-pêche panel with the sticker image, ages eyebrow in Deep, name in Fredoka,
+ * Product tile: pastel panel with the sticker image, ages eyebrow in Deep, name in Fredoka,
  * price, and the add action bottom-right. The whole card is one link; the action sits above it.
  */
 export function ProductCard({
@@ -37,18 +44,22 @@ export function ProductCard({
   amount,
   compareAtAmount,
   badge,
+  badgeTone = 'coeur',
+  tint = 'peche',
+  favorite,
   available,
   action,
   className,
 }: ProductCardProps) {
   return (
     <article className={cn('group relative flex min-w-0 flex-col gap-3', className)}>
-      <div className="relative aspect-[1/1.04] overflow-hidden rounded-card bg-tint-peche">
+      <div className={cn('relative aspect-[1/1.04] overflow-hidden rounded-card', tintClass[tint])}>
         {badge && (
-          <Badge className="absolute top-3 left-3 z-10" tone="coeur">
+          <Badge className="absolute top-3 left-3 z-10" tone={badgeTone}>
             {badge}
           </Badge>
         )}
+        {favorite && <div className="absolute top-2 right-2 z-20">{favorite}</div>}
         {image ? (
           <Sticker
             src={image.src}

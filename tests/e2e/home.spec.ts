@@ -50,7 +50,7 @@ test.describe('home', () => {
       .getByRole('button', { name: 'Choisir la taille de Body croisé en coton bio' })
       .click();
     const picker = page.getByRole('dialog', { name: 'Body croisé en coton bio : quelle taille ?' });
-    await picker.getByRole('button', { name: /0–3 mois/ }).click();
+    await picker.getByRole('button', { name: /50\/56/ }).click();
     await expect(page.getByRole('button', { name: 'Ouvrir le panier, 2 articles' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Ouvrir le panier, 2 articles' }).click();
@@ -62,7 +62,7 @@ test.describe('home', () => {
       .getByRole('group', { name: 'Quantité de Doudou lapin Câlin' })
       .getByRole('button', { name: 'Ajouter un' })
       .click();
-    await expect(cart.getByText('La livraison est offerte')).toBeVisible();
+    await expect(cart.getByText('Bravo, la livraison est offerte !')).toBeVisible();
     await expect(cart.getByText('CHF 82.90')).toBeVisible();
 
     await cart.getByRole('button', { name: 'Retirer Body croisé en coton bio' }).click();

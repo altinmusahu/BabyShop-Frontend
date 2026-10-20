@@ -1,9 +1,10 @@
-import createClient, { type ClientOptions } from 'openapi-fetch';
+import createClient, { type ClientOptions, type Middleware } from 'openapi-fetch';
 import { z } from 'zod/mini';
 import { env } from '@/shared/config/env';
 import { toApiError } from './errors';
 import type { PendingPaths } from './pending';
 import type { paths } from './schema';
+import { sessionStore } from './session';
 
 const options: ClientOptions = {
   baseUrl: env.VITE_API_BASE_URL || window.location.origin,
@@ -11,14 +12,35 @@ const options: ClientOptions = {
   fetch: (request) => globalThis.fetch(request),
 };
 
+/**
+ * Sends the customer's token and language with every call, so ProblemDetails come back in their
+ * language. A 401 means the token is no longer valid: forget it, the guarded pages then redirect.
+ */
+const session: Middleware = {
+  onRequest({ request }) {
+    const current = sessionStore.get();
+    if (current) request.headers.set('Authorization', `Bearer ${current.accessToken}`);
+    if (document.documentElement.lang) {
+      request.headers.set('Accept-Language', document.documentElement.lang);
+    }
+    return request;
+  },
+  onResponse({ request, response }) {
+    if (response.status === 401 && request.headers.has('Authorization')) sessionStore.set(null);
+    return response;
+  },
+};
+
 /** Typed client for the .NET API. Paths, parameters and bodies come from `schema.d.ts`. */
 export const api = createClient<paths>(options);
+api.use(session);
 
 /**
  * Same API, for routes and parameters the backend does not have yet (see `pending.ts`).
  * Move each call to `api` when the backend ships it and `pnpm api:gen` picks it up.
  */
 export const pendingApi = createClient<PendingPaths>(options);
+pendingApi.use(session);
 
 type FetchResult = { data?: unknown; error?: unknown; response: Response };
 

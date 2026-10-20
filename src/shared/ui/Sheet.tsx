@@ -5,6 +5,7 @@ import { Overlay, PanelHeader } from './Dialog';
 
 export const Sheet = RadixDialog.Root;
 export const SheetTrigger = RadixDialog.Trigger;
+export const SheetClose = RadixDialog.Close;
 
 type SheetContentProps = {
   title: string;
@@ -12,15 +13,24 @@ type SheetContentProps = {
   children: ReactNode;
   /** Sticky area at the bottom, e.g. the cart total and checkout button. */
   footer?: ReactNode;
+  /** From the right (cart) or up from the bottom (filters on phones). */
+  side?: 'right' | 'bottom';
   className?: string;
 };
 
-/** Side panel from the right (the cart on phones). */
+const sideClass = {
+  right:
+    'inset-y-0 right-0 w-full max-w-[430px] animate-sheet-in rounded-l-card pt-[max(1.25rem,env(safe-area-inset-top))]',
+  bottom: 'inset-x-0 bottom-0 max-h-[88dvh] animate-sheet-up rounded-t-[28px] pt-3',
+};
+
+/** Side or bottom panel over the page. */
 export function SheetContent({
   title,
   description,
   children,
   footer,
+  side = 'right',
   className,
 }: SheetContentProps) {
   return (
@@ -28,12 +38,16 @@ export function SheetContent({
       <Overlay />
       <RadixDialog.Content
         className={cn(
-          'fixed inset-y-0 right-0 z-50 flex w-full max-w-[430px] animate-sheet-in flex-col gap-4 rounded-l-card bg-papier p-5 sm:p-6',
-          'pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]',
+          'fixed z-50 flex flex-col gap-4 bg-papier p-5 sm:p-6',
+          'pb-[max(1.25rem,env(safe-area-inset-bottom))]',
+          sideClass[side],
           className,
         )}
         {...(description ? {} : { 'aria-describedby': undefined })}
       >
+        {side === 'bottom' && (
+          <span aria-hidden="true" className="mx-auto h-1.5 w-12 shrink-0 rounded-full bg-line" />
+        )}
         <PanelHeader title={title} description={description} />
         <div className="-mx-1 flex-1 overflow-y-auto px-1">{children}</div>
         {footer && <div className="border-t-2 border-dashed border-line pt-4">{footer}</div>}
