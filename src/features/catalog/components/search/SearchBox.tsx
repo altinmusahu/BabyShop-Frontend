@@ -1,0 +1,48 @@
+import { useId, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { useLocale, useTranslations } from 'use-intl';
+import { paths } from '@/shared/i18n/paths';
+import { Button, SearchIcon } from '@/shared/ui';
+
+/** The big search field: Enter or "Rechercher" opens `/recherche?q=…`. */
+export function SearchBox({ initialQuery }: { initialQuery: string }) {
+  const t = useTranslations('search');
+  const locale = useLocale();
+  const navigate = useNavigate();
+  const id = useId();
+  const [value, setValue] = useState(initialQuery);
+
+  return (
+    <form
+      role="search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const q = value.trim();
+        if (q) void navigate(paths.search(locale, q));
+      }}
+      className="flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 ring-3 ring-deep"
+    >
+      <label htmlFor={id} className="sr-only">
+        {t('label')}
+      </label>
+      <SearchIcon className="text-encre/70" />
+      <input
+        id={id}
+        type="search"
+        value={value}
+        onChange={(event) => {
+          setValue(event.target.value);
+        }}
+        // The search page exists to type in this field.
+        // eslint-disable-next-line jsx-a11y/no-autofocus
+        autoFocus={initialQuery === ''}
+        placeholder={t('placeholder')}
+        enterKeyHint="search"
+        className="min-h-12 min-w-0 flex-1 bg-transparent text-heading outline-none placeholder:text-encre/45"
+      />
+      <Button type="submit" className="shrink-0">
+        {t('submit')}
+      </Button>
+    </form>
+  );
+}

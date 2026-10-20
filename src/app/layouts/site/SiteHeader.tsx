@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { CartButton } from '@/features/cart';
 import { paths } from '@/shared/i18n/paths';
-import { CloseIcon, Container, Logo, MenuIcon, SearchIcon } from '@/shared/ui';
+import { cn } from '@/shared/lib/cn';
+import { CloseIcon, Container, Logo, MenuIcon } from '@/shared/ui';
+import { HeaderActions, iconButton } from './HeaderActions';
 import { useNavItems } from './useNavItems';
 
-const iconButton =
-  'grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-tint-ciel';
-
-/** Sticky header: menu (phones), logo, main navigation (desktop), search and cart. */
+/** Sticky header: menu (phones), logo, main navigation (desktop), search, favourites, account, cart. */
 export function SiteHeader() {
   const t = useTranslations('common');
   const tSite = useTranslations('site');
@@ -22,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-line bg-papier/95 backdrop-blur-md">
-      <Container className="flex items-center gap-3 py-2 lg:gap-6">
+      <Container className="flex items-center gap-2 py-2 lg:gap-6">
         <button
           type="button"
           aria-expanded={menuOpen}
@@ -36,7 +34,7 @@ export function SiteHeader() {
           {menuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
 
-        <Link to={paths.home(locale)} className="-m-2 shrink-0" onClick={close}>
+        <Link to={paths.home(locale)} className="-m-2 shrink-0 max-lg:mx-auto" onClick={close}>
           <Logo width={136} />
         </Link>
 
@@ -46,8 +44,12 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   to={item.href}
-                  preventScrollReset
-                  className="block rounded-full px-3.5 py-2.5 text-ui font-extrabold transition-colors hover:bg-tint-soleil"
+                  aria-current={item.current ? 'page' : undefined}
+                  className={cn(
+                    'block rounded-full px-3.5 py-2.5 text-ui font-extrabold transition-colors hover:bg-tint-soleil',
+                    item.current && 'bg-tint-soleil',
+                    item.accent && 'text-coeur',
+                  )}
                 >
                   {item.label}
                 </Link>
@@ -56,25 +58,37 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5">
-          <Link to={paths.search(locale)} aria-label={t('search')} className={iconButton}>
-            <SearchIcon />
-          </Link>
-          <CartButton />
-        </div>
+        <HeaderActions />
       </Container>
 
       {menuOpen && (
         <nav id="menu-mobile" aria-label={tSite('navLabel')} className="lg:hidden">
           <Container className="pb-4">
             <ul>
-              {items.map((item) => (
+              {[
+                ...items,
+                {
+                  href: paths.favorites(locale),
+                  label: tSite('favorites'),
+                  current: false,
+                  accent: false,
+                },
+                {
+                  href: paths.account(locale),
+                  label: tSite('account'),
+                  current: false,
+                  accent: false,
+                },
+              ].map((item) => (
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    preventScrollReset
                     onClick={close}
-                    className="block border-b-2 border-dashed border-line py-3.5 font-display text-heading font-medium"
+                    aria-current={item.current ? 'page' : undefined}
+                    className={cn(
+                      'block border-b-2 border-dashed border-line py-3.5 font-display text-heading font-medium',
+                      item.accent && 'text-coeur',
+                    )}
                   >
                     {item.label}
                   </Link>

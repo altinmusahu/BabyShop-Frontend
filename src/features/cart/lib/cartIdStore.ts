@@ -47,3 +47,8 @@ export const cartIdStore = {
     };
   },
 };
+
+/** After payment the API turns the cart into the order: start the next visit with a new cart. */
+export function forgetCart() {
+  cartIdStore.set(null);
+}

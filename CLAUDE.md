@@ -79,7 +79,8 @@ Tokens (only these exist; Tailwind's default palette, radii and shadows are rese
 papier `#FFFDF8` page · encre `#231A55` all text · pervenche `#806CFF` logo, text ≥44px · deep `#5A43E6`
 primary button/links/focus (edge `#4A35C4`) · coeur `#C13EAE` heart/offers/badges · soleil `#FFD23F`
 secondary button/bands (edge `#E9B92A`) · menthe, peche, ciel motifs · tint-soleil/menthe/peche/ciel/coeur
-panels · line `#ECE8F7` hairlines.
+panels · line `#ECE8F7` hairlines · sapin `#1D7550` success text and progress · lilas `#F6F4FF`
+quiet panels (sidebar, summaries).
 
 Rules checked in review:
 

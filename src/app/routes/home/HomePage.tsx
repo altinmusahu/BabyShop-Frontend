@@ -2,7 +2,7 @@ import { useTranslations } from 'use-intl';
 import { CategoryBubbles, FeaturedProducts, ShopByAge } from '@/features/catalog';
 import { Container } from '@/shared/ui';
 import { PageMeta } from '../PageMeta';
-import { ProductAddButton } from './ProductAddButton';
+import { productSlots } from '../shared/productSlots';
 import { BirthListBand } from './sections/BirthListBand';
 import { GiftBoxBand } from './sections/GiftBoxBand';
 import { Hero } from './sections/Hero';
@@ -21,7 +21,7 @@ export function HomePage() {
       <Container>
         <ShopByAge />
         <CategoryBubbles />
-        <FeaturedProducts renderAction={(product) => <ProductAddButton product={product} />} />
+        <FeaturedProducts {...productSlots} />
         <GiftBoxBand />
         <BirthListBand />
         <SleepBand />

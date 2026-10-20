@@ -6,7 +6,10 @@ for (const width of [390, 1280]) {
   test(`styleguide renders at ${String(width)}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/fr/styleguide');
-    await expect(page.getByRole('heading', { name: 'Foundations' })).toBeVisible();
+    // The dev server compiles this large lazy page on first visit.
+    await expect(page.getByRole('heading', { name: 'Foundations' })).toBeVisible({
+      timeout: 15_000,
+    });
     await page.evaluate(() => document.fonts.ready);
 
     const overflow = await page.evaluate(
@@ -29,5 +32,5 @@ test('/ sends the visitor to their language', async ({ page }) => {
 
 test('an unknown page says so in the visitor language', async ({ page }) => {
   await page.goto('/de/gibt-es-nicht');
-  await expect(page.getByRole('heading', { name: 'Diese Seite hat sich versteckt' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /verschwunden wie eine Socke/ })).toBeVisible();
 });

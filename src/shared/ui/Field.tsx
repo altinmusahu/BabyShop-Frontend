@@ -14,13 +14,15 @@ type FieldProps = {
   hint?: string;
   /** A `forms.*` key from a Zod schema, or a sentence already written for customers. */
   error?: string | undefined;
+  /** Shown at the end of the label row, e.g. "Mot de passe oublié ?". */
+  labelAside?: ReactNode;
   className?: string;
   /** Renders the control with the ids and ARIA attributes that tie it to the label and messages. */
   children: (control: FieldControlProps) => ReactNode;
 };
 
 /** Label, optional hint and inline error under the control. */
-export function Field({ label, hint, error, className, children }: FieldProps) {
+export function Field({ label, hint, error, labelAside, className, children }: FieldProps) {
   const t = useTranslations('forms');
   const id = useId();
   const hintId = `${id}-hint`;
@@ -33,9 +35,12 @@ export function Field({ label, hint, error, className, children }: FieldProps) {
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="px-1 text-ui font-bold">
-        {label}
-      </label>
+      <div className="flex items-baseline justify-between gap-3 px-1">
+        <label htmlFor={id} className="text-ui font-bold">
+          {label}
+        </label>
+        {labelAside}
+      </div>
       {children(control)}
       {hint && (
         <p id={hintId} className="px-1 text-small">

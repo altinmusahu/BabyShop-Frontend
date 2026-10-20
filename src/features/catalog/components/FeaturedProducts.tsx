@@ -12,10 +12,11 @@ import { ProductGrid, ProductGridSkeleton } from './ProductGrid';
 
 type FeaturedProductsProps = {
   renderAction: (product: ProductSummary) => ReactNode;
+  renderFavorite?: (product: ProductSummary) => ReactNode;
 };
 
 /** "Les plus aimés": the filterable product grid of the home page (anchor `#produits`). */
-export function FeaturedProducts({ renderAction }: FeaturedProductsProps) {
+export function FeaturedProducts({ renderAction, renderFavorite }: FeaturedProductsProps) {
   const t = useTranslations('catalog');
   const locale = useLocale();
   const { selection, select } = useProductFilters();
@@ -54,6 +55,7 @@ export function FeaturedProducts({ renderAction }: FeaturedProductsProps) {
         <ProductGrid
           products={products.data.items}
           renderAction={renderAction}
+          renderFavorite={renderFavorite}
           stale={products.isPlaceholderData}
         />
       )}

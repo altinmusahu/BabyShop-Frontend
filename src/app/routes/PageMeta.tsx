@@ -3,7 +3,7 @@ import { defaultLocale, locales } from '@/shared/i18n/config';
 
 const ORIGIN = 'https://shop.babyin.ch';
 
-type PageMetaProps = { title: string; description?: string };
+type PageMetaProps = { title: string; description?: string | undefined };
 
 /**
  * Title, description, canonical URL and the same page in the other languages (hreflang).

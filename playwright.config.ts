@@ -20,6 +20,5 @@ export default defineConfig({
     command: 'pnpm dev --strictPort',
     port: PORT,
     reuseExistingServer: !process.env.CI,
-    env: { VITE_API_MOCKS: 'true' },
   },
 });
