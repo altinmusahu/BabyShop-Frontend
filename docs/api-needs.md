@@ -1,8 +1,8 @@
 # API needs of the storefront
 
 What the storefront calls on the .NET API (`../BabyShop-Backend`), so the backend implements exactly
-that. Updated in every phase. Mocks for each endpoint live in `mocks/handlers/`; routes and parameters
-that do not exist yet are typed in `src/shared/api/pending.ts`.
+that. Updated in every phase. Routes and parameters that do not exist yet are typed in
+`src/shared/api/pending.ts`.
 
 ## Endpoints in use
 
@@ -31,12 +31,11 @@ that do not exist yet are typed in `src/shared/api/pending.ts`.
 - **Cart line** (`CartItemResponseDto`): `imageUrl`.
 
 A 400 when adding more than the stock allows should say so in `detail`, for customers
-(the mock answers "Il n’en reste plus assez en stock pour en ajouter un de plus.").
+(for example "Il n’en reste plus assez en stock pour en ajouter un de plus.").
 
 ## Phase 1: missing routes and parameters
 
-All of these are typed in `src/shared/api/pending.ts`, called with `pendingApi` and mocked in
-`mocks/handlers/`. Money is always computed by the API; the storefront only formats it.
+All of these are typed in `src/shared/api/pending.ts` and called with `pendingApi`. Money is always computed by the API; the storefront only formats it.
 
 | Method       | Path                                                                    | Used by                                                                                  |
 | ------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |

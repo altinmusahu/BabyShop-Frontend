@@ -5,9 +5,6 @@ node_modules
 dist
 
 # Tests
-coverage
-test-results
-playwright-report
 blob-report
 
 # Local environment (.env.development and .env.example are committed)

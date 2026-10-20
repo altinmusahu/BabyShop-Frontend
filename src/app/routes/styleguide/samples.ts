@@ -12,7 +12,7 @@ export const sampleProducts = [
   {
     productId: '1d6c2f0e-5b1a-4c8e-9f00-000000000001',
     name: 'Body croisé en coton bio',
-    image: { src: '/mocks/products/body-croise.svg', alt: 'Body croisé blanc avec un cœur rose' },
+    image: { src: '/illustrations/samples/body-croise.svg', alt: 'Body croisé blanc avec un cœur rose' },
     ages: '0–3 · 3–6 mois',
     amount: 24.9,
     badge: 'Coton bio',
@@ -22,7 +22,7 @@ export const sampleProducts = [
     productId: '1d6c2f0e-5b1a-4c8e-9f00-000000000002',
     name: 'Gigoteuse Lune 2.5 TOG',
     image: {
-      src: '/mocks/products/gigoteuse-lune.svg',
+      src: '/illustrations/samples/gigoteuse-lune.svg',
       alt: 'Gigoteuse violette avec une lune jaune',
     },
     ages: '0–3 · 3–6 · 6–12 mois',
@@ -34,7 +34,7 @@ export const sampleProducts = [
     productId: '1d6c2f0e-5b1a-4c8e-9f00-000000000003',
     name: 'Doudou lapin Câlin',
     image: {
-      src: '/mocks/products/doudou-lapin.svg',
+      src: '/illustrations/samples/doudou-lapin.svg',
       alt: 'Doudou lapin blanc aux oreilles roses',
     },
     ages: '0 à 24 mois',
@@ -45,7 +45,7 @@ export const sampleProducts = [
   {
     productId: '1d6c2f0e-5b1a-4c8e-9f00-000000000004',
     name: 'Biberon en verre 240 ml',
-    image: { src: '/mocks/products/biberon-verre.svg', alt: 'Biberon en verre avec tétine jaune' },
+    image: { src: '/illustrations/samples/biberon-verre.svg', alt: 'Biberon en verre avec tétine jaune' },
     ages: '0–3 · 3–6 mois',
     amount: 22,
     available: 0,

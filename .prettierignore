@@ -1,7 +1,3 @@
 pnpm-lock.yaml
 dist
-coverage
-test-results
-playwright-report
-public/mockServiceWorker.js
 src/shared/api/schema.d.ts

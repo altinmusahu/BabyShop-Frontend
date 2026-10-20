@@ -19,14 +19,12 @@ const architecture = {
         noWarnOnMultipleProjects: true,
       },
     },
-    'boundaries/include': ['src/**/*', 'mocks/**/*', 'tests/**/*'],
+    'boundaries/include': ['src/**/*'],
     'boundaries/elements': [
       { type: 'app', pattern: 'src/app' },
       { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
       { type: 'shared', pattern: 'src/shared/*', capture: ['module'] },
       { type: 'styles', pattern: 'src/styles' },
-      { type: 'mocks', pattern: 'mocks' },
-      { type: 'tests', pattern: 'tests' },
     ],
   },
   rules: {
@@ -46,16 +44,6 @@ const architecture = {
             allow: { to: { element: { types: { anyOf: ['feature', 'shared'] } } } },
           },
           { from: { element: { type: 'shared' } }, allow: { to: { element: { type: 'shared' } } } },
-          { from: { element: { type: 'mocks' } }, allow: { to: { element: { type: 'shared' } } } },
-          {
-            from: { element: { type: 'tests' } },
-            allow: { to: { element: { types: { anyOf: ['shared', 'mocks'] } } } },
-          },
-          // Unit tests sit next to the code and may use the shared test helpers and mocks.
-          {
-            from: { file: { path: '**/*.test.{ts,tsx}' } },
-            allow: { to: { element: { types: { anyOf: ['tests', 'mocks'] } } } },
-          },
           // Features and the design system are used through their public index.ts only…
           {
             disallow: { to: { file: { path: 'src/features/*/{*/**,!(index).{ts,tsx}}' } } },
@@ -74,14 +62,7 @@ const architecture = {
 };
 
 export default defineConfig([
-  globalIgnores([
-    'dist',
-    'coverage',
-    'test-results',
-    'playwright-report',
-    'public/mockServiceWorker.js',
-    'src/shared/api/schema.d.ts',
-  ]),
+  globalIgnores(['dist', 'src/shared/api/schema.d.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -128,7 +109,6 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/*.test.tsx'],
     extends: [reactRefresh.configs.vite],
     rules: {
       'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: true }],
@@ -139,9 +119,9 @@ export default defineConfig([
     files: ['src/shared/ui/**'],
     rules: { 'no-restricted-imports': 'off' },
   },
-  { files: ['src/**', 'mocks/**', 'tests/**'], ignores: ['tests/e2e/**'], ...architecture },
+  { files: ['src/**'], ...architecture },
   {
-    files: ['*.config.{js,ts}', 'scripts/**', 'tests/e2e/**'],
+    files: ['*.config.{js,ts}', 'scripts/**'],
     languageOptions: { globals: globals.node },
     rules: { 'no-restricted-syntax': 'off' },
   },

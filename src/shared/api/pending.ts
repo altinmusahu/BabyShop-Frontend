@@ -1,6 +1,6 @@
 /**
  * Routes and parameters the storefront needs but the .NET API does not offer yet, in the same
- * shape `openapi-typescript` generates. MSW answers them in development (mocks/handlers).
+ * shape `openapi-typescript` generates. Until the backend ships them, these calls fail and the pages show their error state.
  * Each entry is listed in docs/api-needs.md; delete it once the backend ships it.
  */
 type Json<T> = { content: { 'application/json': T } };

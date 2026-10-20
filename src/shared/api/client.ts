@@ -8,8 +8,6 @@ import { sessionStore } from './session';
 
 const options: ClientOptions = {
   baseUrl: env.VITE_API_BASE_URL || window.location.origin,
-  // Look fetch up on every call (not once at import) so MSW and other interceptors can patch it.
-  fetch: (request) => globalThis.fetch(request),
 };
 
 /**

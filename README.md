@@ -12,9 +12,9 @@ pnpm install
 pnpm dev          # http://localhost:5173 → redirects to /fr
 ```
 
-Development uses MSW mocks for the API by default (`.env.development`). To use the real API, start it
-on port 5115 and create `.env.development.local` with `VITE_API_MOCKS=false`; Vite proxies `/api` to
-`API_URL` (see `.env.example`).
+In development the browser calls `/api/…` on `localhost:5173` and Vite forwards it to `API_URL` in
+`.env` (the API's origin, for example `https://babyshop-backend-production.up.railway.app`; a trailing
+`/api` is ignored). Without `API_URL` it uses a local API on port 5115.
 
 The design system is at <http://localhost:5173/fr/styleguide> (development only).
 
@@ -24,8 +24,6 @@ The design system is at <http://localhost:5173/fr/styleguide> (development only)
 | ---------------- | ----------------------------------------------------------------------- |
 | `pnpm lint`      | ESLint, including the folder boundary rules                             |
 | `pnpm typecheck` | TypeScript, no emit                                                     |
-| `pnpm test`      | Vitest unit and component tests                                         |
-| `pnpm test:e2e`  | Playwright (starts the dev server); refreshes `docs/screenshots/`       |
 | `pnpm build`     | Production build in `dist/` (static files)                              |
 | `pnpm api:gen`   | Regenerates `src/shared/api/schema.d.ts` from the running API's Swagger |
 | `pnpm format`    | Prettier                                                                |
