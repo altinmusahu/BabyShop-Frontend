@@ -7,7 +7,7 @@ import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  baseUrl: env.VITE_API_BASE_URL || window.location.origin,
+  baseUrl: env.API_URL || window.location.origin,
 };
 
 /**

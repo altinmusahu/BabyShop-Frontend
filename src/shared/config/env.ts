@@ -2,8 +2,14 @@
 import { z } from 'zod/mini';
 
 const schema = z.object({
-  /** Origin of the .NET API. Empty means same origin (`/api`, proxied in development). */
-  VITE_API_BASE_URL: z._default(z.union([z.literal(''), z.httpUrl()]), ''),
+  /**
+   * Origin of the .NET API. Empty means same origin (`/api`, proxied in development). Request
+   * paths already start with `/api`, so a trailing `/api` or slash here is dropped.
+   */
+  API_URL: z.pipe(
+    z._default(z.union([z.literal(''), z.httpUrl()]), ''),
+    z.transform((url) => url.replace(/\/+$/, '').replace(/\/api$/, '')),
+  ),
 });
 
 export type Env = z.output<typeof schema>;
