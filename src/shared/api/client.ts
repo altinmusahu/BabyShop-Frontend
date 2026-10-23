@@ -7,7 +7,8 @@ import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  baseUrl: env.API_URL || window.location.origin,
+  // In development the Vite proxy forwards same-origin /api to API_URL; a build calls it directly.
+  baseUrl: (import.meta.env.PROD && env.API_URL) || window.location.origin,
 };
 
 /**

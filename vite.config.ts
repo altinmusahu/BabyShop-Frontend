@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    // Vite only gives the browser `VITE_*` variables; API_URL is public (the API's address) too.
+    envPrefix: ['VITE_', 'API_URL'],
     resolve: {
       alias: { '@': fromRoot('./src') },
     },
