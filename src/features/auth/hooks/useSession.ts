@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { sessionStore, type Session } from '@/shared/api/session';
 import { authQueries } from '../api/queries';
 
-/** The current session (token and user id), or null for guests. Follows other tabs too. */
+/** The current session (user id and role), or null for guests. Follows other tabs too. */
 export function useSession(): Session | null {
   return useSyncExternalStore(sessionStore.subscribe, sessionStore.get);
 }

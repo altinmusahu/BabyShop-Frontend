@@ -6,10 +6,7 @@ import { sessionStore } from '@/shared/api/session';
 import { createdSchema, externalSchema, loginResponseSchema, type LoginResponse } from './schemas';
 
 function startSession(login: LoginResponse, remember: boolean) {
-  sessionStore.set(
-    { accessToken: login.accessToken, expiresAt: login.expiresAt, userId: login.userId },
-    { remember },
-  );
+  sessionStore.set({ userId: login.userId, role: login.role }, { remember });
 }
 
 async function signIn(email: string, password: string, remember: boolean) {

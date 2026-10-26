@@ -1,9 +1,7 @@
 import { z } from 'zod/mini';
 
-/** LoginResponseDto: send `accessToken` as `Authorization: Bearer …` until `expiresAt`. */
+/** Sign-in answer; the token itself comes as the HttpOnly `access_token` cookie. */
 export const loginResponseSchema = z.object({
-  accessToken: z.string(),
-  expiresAt: z.string(),
   userId: z.string(),
   role: z.string(),
 });

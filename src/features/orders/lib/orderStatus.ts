@@ -53,7 +53,7 @@ export function stepStates(steps: readonly TrackingStep[]): StepState[] {
 export const doneCount = (steps: readonly TrackingStep[]) =>
   steps.filter((step) => step.at !== null).length;
 
-/** Compares `2026-10-21` with today in Zurich: 0 today, 1 tomorrow, … */
+/** Compares `2027-10-21` with today in Zurich: 0 today, 1 tomorrow, … */
 export function daysUntil(isoDay: string, now: Date = new Date()): number {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
   return Math.round((Date.parse(isoDay) - Date.parse(today)) / 86_400_000);

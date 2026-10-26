@@ -1,18 +1,19 @@
 const STORAGE_KEY = 'babyin.session';
 
-/** LoginResponseDto, kept so the customer stays signed in across reloads and tabs. */
-export type Session = { accessToken: string; expiresAt: string; userId: string };
+/**
+ * Who signed in, kept so the customer stays signed in across reloads and tabs. The token itself
+ * is the API's `access_token` cookie (HttpOnly): the browser sends it, scripts never see it.
+ */
+export type Session = { userId: string; role: string };
 
 function isSession(value: unknown): value is Session {
   return (
     typeof value === 'object' &&
     value !== null &&
-    'accessToken' in value &&
-    'expiresAt' in value &&
     'userId' in value &&
-    typeof value.accessToken === 'string' &&
-    typeof value.expiresAt === 'string' &&
-    typeof value.userId === 'string'
+    'role' in value &&
+    typeof value.userId === 'string' &&
+    typeof value.role === 'string'
   );
 }
 
@@ -42,8 +43,6 @@ function read(): Session | null {
   );
 }
 
-const isExpired = (session: Session) => Date.parse(session.expiresAt) <= Date.now();
-
 let current = read();
 const listeners = new Set<() => void>();
 const notify = () => {
@@ -56,10 +55,7 @@ const notify = () => {
  * sends it as `Authorization: Bearer …` and forgets it on a 401 or once it has expired.
  */
 export const sessionStore = {
-  get: (): Session | null => {
-    if (current && isExpired(current)) sessionStore.set(null);
-    return current;
-  },
+  get: (): Session | null => current,
 
   set: (session: Session | null, { remember = true }: { remember?: boolean } = {}) => {
     if (session === current) return;

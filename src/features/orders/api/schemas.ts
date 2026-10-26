@@ -17,7 +17,7 @@ const paymentStatusSchema = z.enum([
 ]);
 const orderStatusSchema = z.enum(['Pending', 'Placed', 'Processing', 'Completed', 'Cancelled']);
 
-/** When the parcel should arrive: `2026-10-21`, between `09:00` and `13:00` (requested). */
+/** When the parcel should arrive: `2027-10-21`, between `09:00` and `13:00` (requested). */
 const deliveryWindowSchema = z.object({
   date: z.string(),
   from: z.nullable(z.string()),

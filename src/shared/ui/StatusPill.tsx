@@ -28,7 +28,7 @@ export type StatusTone = NonNullable<VariantProps<typeof pillVariants>['tone']>;
 
 type StatusPillProps = ComponentProps<'span'> & VariantProps<typeof pillVariants>;
 
-/** Small status label on a tint ("En route", "Livrée le 04.10.2026", "Par défaut"). */
+/** Small status label on a tint ("En route", "Livrée le 04.10.2027", "Par défaut"). */
 export function StatusPill({ tone, className, ...props }: StatusPillProps) {
   return <span className={cn(pillVariants({ tone }), className)} {...props} />;
 }

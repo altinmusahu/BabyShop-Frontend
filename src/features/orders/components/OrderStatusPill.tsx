@@ -3,7 +3,7 @@ import { formatDate } from '@/shared/lib/dates';
 import { StatusPill } from '@/shared/ui';
 import { daysUntil, stateTone, type OrderState } from '../lib/orderStatus';
 
-/** "● En route · livrée demain", "✓ Livrée le 04.10.2026", "↺ Retour remboursé le 22.09.2026". */
+/** "● En route · livrée demain", "✓ Livrée le 04.10.2027", "↺ Retour remboursé le 22.09.2027". */
 export function OrderStatusPill({ state, className }: { state: OrderState; className?: string }) {
   const t = useTranslations('orders');
   const locale = useLocale();

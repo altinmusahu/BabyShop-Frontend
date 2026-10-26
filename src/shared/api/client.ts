@@ -9,23 +9,23 @@ import { sessionStore } from './session';
 const options: ClientOptions = {
   // In development the Vite proxy forwards same-origin /api to API_URL; a build calls it directly.
   baseUrl: (import.meta.env.PROD && env.API_URL) || window.location.origin,
+  // The API keeps the sign-in in its `access_token` cookie: send it, also cross-origin.
+  credentials: 'include',
 };
 
 /**
- * Sends the customer's token and language with every call, so ProblemDetails come back in their
- * language. A 401 means the token is no longer valid: forget it, the guarded pages then redirect.
+ * Sends the customer's language with every call, so ProblemDetails come back in their language.
+ * A 401 means the sign-in cookie is gone or expired: forget the session, guarded pages redirect.
  */
 const session: Middleware = {
   onRequest({ request }) {
-    const current = sessionStore.get();
-    if (current) request.headers.set('Authorization', `Bearer ${current.accessToken}`);
     if (document.documentElement.lang) {
       request.headers.set('Accept-Language', document.documentElement.lang);
     }
     return request;
   },
-  onResponse({ request, response }) {
-    if (response.status === 401 && request.headers.has('Authorization')) sessionStore.set(null);
+  onResponse({ response }) {
+    if (response.status === 401 && sessionStore.get()) sessionStore.set(null);
     return response;
   },
 };
