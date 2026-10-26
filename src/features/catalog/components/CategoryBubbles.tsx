@@ -27,9 +27,9 @@ export function CategoryBubbles() {
           <li key={category.categoryId}>
             <button
               type="button"
-              aria-pressed={selection.categorie === category.slug}
+              aria-pressed={selection.categorie === category.categoryId}
               onClick={() => {
-                select({ categorie: category.slug });
+                select({ categorie: category.categoryId });
               }}
               className="group flex w-full cursor-pointer flex-col items-center gap-3 font-display text-body font-medium"
             >
@@ -40,11 +40,7 @@ export function CategoryBubbles() {
                   tints[index % tints.length],
                 )}
               >
-                {category.imageUrl ? (
-                  <img src={category.imageUrl} alt="" className="size-2/3 sticker" />
-                ) : (
-                  <Heart className="text-[2.5rem]" />
-                )}
+                <Heart className="text-[2.5rem]" />
               </span>
               {category.name}
             </button>

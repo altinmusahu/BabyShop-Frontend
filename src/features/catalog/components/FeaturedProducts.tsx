@@ -24,7 +24,7 @@ export function FeaturedProducts({ renderAction, renderFavorite }: FeaturedProdu
   const { data: ageRanges = [] } = useQuery(catalogQueries.ageRanges());
   const products = useHomeProducts();
 
-  const category = categories.find((candidate) => candidate.slug === selection.categorie);
+  const category = categories.find((candidate) => candidate.categoryId === selection.categorie);
   const age = ageRanges.find((candidate) => candidate.code === selection.age);
   const title = [category?.name, age?.label].filter(Boolean).join(' · ') || t('featuredTitle');
 

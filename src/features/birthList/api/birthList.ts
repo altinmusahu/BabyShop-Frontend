@@ -104,8 +104,6 @@ export type CreateListInput = {
   linkOnly: boolean;
   deliveryPreference: 'asOffered' | 'beforeDueDate';
   shippingAddressId: string | null;
-  /** First wishes, added right after the list is created. */
-  variantIds: string[];
   title: string;
 };
 
@@ -113,18 +111,13 @@ export function useCreateList() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ variantIds, linkOnly, ...input }: CreateListInput) => {
-      const created = await unwrapAs(
+    mutationFn: ({ linkOnly, ...input }: CreateListInput) =>
+      unwrapAs(
         z.object({ id: z.string(), shareCode: z.string() }),
         pendingApi.POST('/api/gift-lists', {
           body: { ...input, visibility: linkOnly ? 'LinkOnly' : 'Public' },
         }),
-      );
-      for (const [index, productVariantId] of variantIds.entries()) {
-        await addItem(created.id, productVariantId, index);
-      }
-      return created;
-    },
+      ),
     onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.account() }),
   });
 }

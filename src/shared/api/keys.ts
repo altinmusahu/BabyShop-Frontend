@@ -38,7 +38,7 @@ export const queryKeys = {
   productsByIds: (ids: readonly string[], locale: Locale) =>
     ['products-by-ids', ids, locale] as const,
   product: (productId: string, locale: Locale) => ['product', productId, locale] as const,
-  productBySlug: (slug: string, locale: Locale) => ['product-by-slug', slug, locale] as const,
+  productById: (productId: string, locale: Locale) => ['product-by-id', productId, locale] as const,
   related: (productId: string, locale: Locale) => ['related', productId, locale] as const,
   reviews: (productId: string) => ['reviews', productId] as const,
   search: (q: string, locale: Locale) => ['search', q, locale] as const,

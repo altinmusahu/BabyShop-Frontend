@@ -2,26 +2,26 @@ import { useState } from 'react';
 import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 import { productTint, tintClass, tints } from '@/shared/lib/tint';
-import { Badge, Sticker } from '@/shared/ui';
+import { Sticker } from '@/shared/ui';
 import type { ProductDetails } from '@/features/catalog/api/schemas';
 
 type ProductGalleryProps = {
   product: ProductDetails;
-  /** The chosen colour: the gallery opens on its photo. */
-  swatch: string | null;
+  /** The chosen variant: the gallery opens on its photo. */
+  variantId: string | null;
 };
 
 /** Large sticker on its tint, thumbnails beside it (under it on phones). */
-export function ProductGallery({ product, swatch }: ProductGalleryProps) {
+export function ProductGallery({ product, variantId }: ProductGalleryProps) {
   const t = useTranslations('product');
-  const images = product.images;
-  const forColor = Math.max(
+  const images = product.images.toSorted((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+  const forVariant = Math.max(
     0,
-    images.findIndex((image) => image.swatch === swatch),
+    images.findIndex((image) => image.productVariantId === variantId),
   );
-  // Remembers a thumbnail the customer picked; a new colour starts again from its photo.
-  const [picked, setPicked] = useState<{ swatch: string | null; index: number } | null>(null);
-  const index = picked?.swatch === swatch ? picked.index : forColor;
+  // Remembers a thumbnail the customer picked; a new variant starts again from its photo.
+  const [picked, setPicked] = useState<{ variantId: string | null; index: number } | null>(null);
+  const index = picked?.variantId === variantId ? picked.index : forVariant;
   const current = images[index] ?? images[0];
   const baseTint = productTint(product.productId);
   const tintAt = (position: number) =>
@@ -38,7 +38,7 @@ export function ProductGallery({ product, swatch }: ProductGalleryProps) {
                 aria-pressed={position === index}
                 aria-label={t('showPhoto', { number: position + 1 })}
                 onClick={() => {
-                  setPicked({ swatch, index: position });
+                  setPicked({ variantId, index: position });
                 }}
                 className={cn(
                   'grid size-18 cursor-pointer place-items-center rounded-age sm:size-20',
@@ -58,23 +58,15 @@ export function ProductGallery({ product, swatch }: ProductGalleryProps) {
           tintClass[tintAt(index)],
         )}
       >
-        {product.certification && (
-          <Badge tone="neutral" className="absolute top-4 left-4">
-            {product.certification}
-          </Badge>
-        )}
         {current && (
           <Sticker
             src={current.fileUrl}
-            alt={current.alt}
+            alt={product.name ?? ''}
             tiltSeed={product.productId}
             loading="eager"
             fetchPriority="high"
             className="size-[62%]"
           />
-        )}
-        {product.placeholderPhoto && (
-          <p className="absolute right-4 bottom-4 text-small font-extrabold">{t('photoSoon')}</p>
         )}
       </div>
     </div>

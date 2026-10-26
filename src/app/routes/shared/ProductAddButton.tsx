@@ -6,8 +6,8 @@ import { userMessage } from '@/shared/api/errors';
 import { Button, flyHeart, PlusIcon, useToast } from '@/shared/ui';
 
 /**
- * The round `+` on a product card. One variant: added straight away. Several: the size picker
- * opens first. Success sends a heart to the cart and a toast; failures say why.
+ * The round `+` on a product card. The list does not say which variants a product has, so the size
+ * picker always opens first. Success sends a heart to the cart and a toast; failures say why.
  */
 export function ProductAddButton({ product }: { product: ProductSummary }) {
   const t = useTranslations('product');
@@ -17,8 +17,6 @@ export function ProductAddButton({ product }: { product: ProductSummary }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [picking, setPicking] = useState(false);
   const name = product.name ?? '';
-  const soldOut = product.available <= 0;
-  const hasSizes = product.variantCount > 1;
 
   const add = (variantId: string) => {
     setPicking(false);
@@ -42,31 +40,21 @@ export function ProductAddButton({ product }: { product: ProductSummary }) {
         ref={buttonRef}
         variant="icon"
         loading={addToCart.isPending}
-        disabled={soldOut}
-        aria-label={
-          soldOut
-            ? t('soldOutFor', { name })
-            : hasSizes
-              ? t('chooseSizeFor', { name })
-              : t('add', { name })
-        }
-        aria-haspopup={hasSizes ? 'dialog' : undefined}
+        aria-label={t('chooseSizeFor', { name })}
+        aria-haspopup="dialog"
         onClick={() => {
-          if (hasSizes) setPicking(true);
-          else add(product.defaultVariantId);
+          setPicking(true);
         }}
       >
         <PlusIcon />
       </Button>
-      {hasSizes && (
-        <VariantPickerDialog
-          productId={product.productId}
-          productName={name}
-          open={picking}
-          onOpenChange={setPicking}
-          onPick={add}
-        />
-      )}
+      <VariantPickerDialog
+        productId={product.productId}
+        productName={name}
+        open={picking}
+        onOpenChange={setPicking}
+        onPick={add}
+      />
     </>
   );
 }

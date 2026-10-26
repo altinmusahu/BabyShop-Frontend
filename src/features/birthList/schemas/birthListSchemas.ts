@@ -23,7 +23,6 @@ export const createListSchema = z.object({
   linkOnly: z.boolean(),
   shippingAddressId: z.string(),
   deliveryPreference: z.enum(['asOffered', 'beforeDueDate']),
-  variantIds: z.array(z.string()),
 });
 export type CreateListValues = z.input<typeof createListSchema>;
 export type CreateListOutput = z.output<typeof createListSchema>;

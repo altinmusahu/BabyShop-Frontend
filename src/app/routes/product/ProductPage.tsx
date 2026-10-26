@@ -30,8 +30,9 @@ import { PurchasePanel } from './PurchasePanel';
 export function ProductPage() {
   const t = useTranslations('common');
   const locale = useLocale();
-  const { slug = '' } = useParams();
-  const product = useQuery(catalogQueries.productBySlug(slug, locale));
+  const { Id = '' } = useParams();
+  const product = useQuery(catalogQueries.productById(Id, locale));
+  const { data: categories = [] } = useQuery(catalogQueries.categories(locale));
   const { user } = useCurrentUser();
   const selection = useVariantSelection(product.data?.variants ?? []);
 
@@ -59,6 +60,7 @@ export function ProductPage() {
 
   const data = product.data;
   const sizes = sizesIn(data.variants, selection.swatch);
+  const category = categories.find((candidate) => candidate.categoryId === data.categoryId);
 
   return (
     <Container className="flex flex-col gap-14 py-6 pb-28 sm:py-8 lg:pb-8">
@@ -70,21 +72,15 @@ export function ProductPage() {
         <Breadcrumbs
           items={[
             { label: t('home'), href: paths.home(locale) },
-            { label: data.categoryName, href: paths.category(locale, data.categorySlug) },
-            ...(data.subcategoryName && data.subcategorySlug
-              ? [
-                  {
-                    label: data.subcategoryName,
-                    href: `${paths.category(locale, data.categorySlug)}?sous=${data.subcategorySlug}`,
-                  },
-                ]
+            ...(category
+              ? [{ label: category.name, href: paths.category(locale, category.name) }]
               : []),
             { label: data.name ?? '' },
           ]}
         />
         <div className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <ProductGallery product={data} swatch={selection.swatch} />
+            <ProductGallery product={data} variantId={selection.variant?.id ?? null} />
           </div>
           <div className="flex flex-col gap-6">
             <ProductIntro product={data} variant={selection.variant} />
@@ -108,7 +104,7 @@ export function ProductPage() {
             <PurchasePanel product={data} variant={selection.variant} />
             <AddToListButton variantId={selection.variant?.id} productName={data.name ?? ''} />
             <ProductPerks />
-            <ProductDetailsAccordion product={data} />
+            <ProductDetailsAccordion />
           </div>
         </div>
       </div>

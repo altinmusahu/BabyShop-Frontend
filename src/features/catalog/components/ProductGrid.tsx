@@ -4,8 +4,7 @@ import { paths } from '@/shared/i18n/paths';
 import { cn } from '@/shared/lib/cn';
 import { productTint } from '@/shared/lib/tint';
 import { ProductCard, Skeleton } from '@/shared/ui';
-import type { ProductSummary } from '../api/schemas';
-import { useAgesLabel } from '../hooks/useAgesLabel';
+import type { Badge, ProductSummary } from '../api/schemas';
 
 const columns = {
   4: 'grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4',
@@ -18,8 +17,8 @@ type ProductGridProps = {
   renderAction: (product: ProductSummary) => ReactNode;
   /** The wishlist heart for a product, supplied by the page. */
   renderFavorite?: ((product: ProductSummary) => ReactNode) | undefined;
-  /** Replaces the API's badge, e.g. "De retour" in the favourites. */
-  badgeFor?: ((product: ProductSummary) => ProductSummary['badge'] | undefined) | undefined;
+  /** A badge set by the page, e.g. "De retour" in the favourites. */
+  badgeFor?: ((product: ProductSummary) => Badge | undefined) | undefined;
   /** True while another filter loads and the previous products are still shown. */
   stale?: boolean;
   /** 3 next to a filter sidebar, 4 across the full width. */
@@ -37,7 +36,6 @@ export function ProductGrid({
   className,
 }: ProductGridProps) {
   const locale = useLocale();
-  const agesLabel = useAgesLabel();
 
   return (
     <ul
@@ -45,25 +43,18 @@ export function ProductGrid({
       className={cn(columns[columnCount], 'transition-opacity', stale && 'opacity-60', className)}
     >
       {products.map((product) => {
-        const badge = badgeFor?.(product) ?? product.badge;
+        const badge = badgeFor?.(product);
         return (
           <li key={product.productId}>
             <ProductCard
               productId={product.productId}
-              href={paths.product(locale, product.slug)}
+              href={paths.product(locale, product.productId)}
               name={product.name ?? ''}
-              image={
-                product.primaryImageUrl
-                  ? { src: product.primaryImageUrl, alt: product.primaryImageAlt ?? '' }
-                  : null
-              }
-              ages={agesLabel(product.ageRangeIds)}
+              image={product.primaryImageUrl ? { src: product.primaryImageUrl, alt: '' } : null}
               amount={product.fromPrice ?? 0}
-              compareAtAmount={product.compareAtPrice}
               badge={badge?.label ?? null}
               badgeTone={badge?.tone === 'offer' ? 'coeur' : 'neutral'}
               tint={productTint(product.productId)}
-              available={product.available}
               favorite={renderFavorite?.(product)}
               action={renderAction(product)}
             />

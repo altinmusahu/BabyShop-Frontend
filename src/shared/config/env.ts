@@ -7,7 +7,8 @@ const schema = z.object({
    * paths already start with `/api`, so a trailing `/api` or slash here is dropped.
    */
   API_URL: z.pipe(
-    z._default(z.union([z.literal(''), z.httpUrl()]), ''),
+    // Not `z.httpUrl()`: its domain check rejects `localhost`, the API's development address.
+    z._default(z.union([z.literal(''), z.url({ protocol: /^https?$/ })]), ''),
     z.transform((url) => url.replace(/\/+$/, '').replace(/\/api$/, '')),
   ),
 });

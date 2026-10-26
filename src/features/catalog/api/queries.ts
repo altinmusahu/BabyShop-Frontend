@@ -39,12 +39,10 @@ export const catalogQueries = {
   categories: (locale: Locale) =>
     queryOptions({
       queryKey: queryKeys.categories(locale),
-      queryFn: async ({ signal }) =>
-        bySortOrder(
-          await unwrapAs(
-            z.array(categorySchema),
-            api.GET('/api/categories', { params: { query: { language: locale } }, signal }),
-          ),
+      queryFn: ({ signal }) =>
+        unwrapAs(
+          z.array(categorySchema),
+          api.GET('/api/categories', { params: { query: { language: locale } }, signal }),
         ),
       staleTime: CATALOG_STALE_TIME,
     }),
@@ -188,14 +186,14 @@ export const catalogQueries = {
       staleTime: CATALOG_STALE_TIME,
     }),
 
-  productBySlug: (slug: string, locale: Locale) =>
+  productById: (productId: string, locale: Locale) =>
     queryOptions({
-      queryKey: queryKeys.productBySlug(slug, locale),
+      queryKey: queryKeys.productById(productId, locale),
       queryFn: ({ signal }) =>
         unwrapAs(
           productPageDetailsSchema,
-          pendingApi.GET('/api/products/by-slug/{slug}', {
-            params: { path: { slug }, query: { language: locale } },
+          pendingApi.GET('/api/products/{Id}', {
+            params: { path: { Id: productId }, query: { language: locale } },
             signal,
           }),
         ),

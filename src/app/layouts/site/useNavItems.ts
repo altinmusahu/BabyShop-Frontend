@@ -6,7 +6,7 @@ import { paths } from '@/shared/i18n/paths';
 
 export type NavItem = { href: string; label: string; current: boolean; accent: boolean };
 
-/** Main navigation: the categories from the API (gifts in Cœur), then the birth list. */
+/** Main navigation: the categories from the API, then the birth list. */
 export function useNavItems(): NavItem[] {
   const t = useTranslations('site');
   const locale = useLocale();
@@ -15,12 +15,12 @@ export function useNavItems(): NavItem[] {
 
   return [
     ...categories.map((category) => {
-      const href = paths.category(locale, category.slug);
+      const href = paths.category(locale, category.name);
       return {
         href,
         label: category.name,
         current: pathname === href,
-        accent: category.slug === 'cadeaux',
+        accent: false,
       };
     }),
     {

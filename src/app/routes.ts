@@ -22,7 +22,7 @@ export const shopRoutes: RouteObject[] = [
     },
   },
   {
-    path: 'p/:slug',
+    path: 'p/:Id',
     lazy: {
       loader: async () => (await import('./routes/product/productLoader')).productLoader,
       Component: async () => (await import('./routes/product/ProductPage')).ProductPage,

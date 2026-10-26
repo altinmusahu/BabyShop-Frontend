@@ -12,13 +12,10 @@ export const ageRangeSchema = z.object({
 });
 export type AgeRange = z.output<typeof ageRangeSchema>;
 
-/** CategoryTanslationsResponseDto + slug, imageUrl, sortOrder (requested, docs/api-needs.md). */
+/** CategoryTanslationsResponseDto. It has no slug: links and filters use `categoryId`. */
 export const categorySchema = z.object({
   categoryId: z.string(),
   name: z.string(),
-  slug: z.string(),
-  imageUrl: z.nullable(z.string()),
-  sortOrder: z.number(),
 });
 export type Category = z.output<typeof categorySchema>;
 
@@ -36,10 +33,10 @@ export const categoryDetailsSchema = z.object({
 });
 export type CategoryDetails = z.output<typeof categoryDetailsSchema>;
 
-/** "Nouveau", "−20 %", "Lot": the label is written by the shop, the tone says how loud it is. */
-const badgeSchema = z.object({ label: z.string(), tone: z.enum(['offer', 'info']) });
+/** A badge a page puts on a card, e.g. "De retour": the tone says how loud it is. */
+export type Badge = { label: string; tone: 'offer' | 'info' };
 
-/** ProductListItemResponseDto + the fields a product card needs (requested, docs/api-needs.md). */
+/** ProductListItemResponseDto. */
 export const productSummarySchema = z.object({
   productId: z.string(),
   categoryId: z.string(),
@@ -47,14 +44,6 @@ export const productSummarySchema = z.object({
   isOrganic: z.boolean(),
   fromPrice: z.nullable(z.number()),
   primaryImageUrl: z.nullable(z.string()),
-  slug: z.string(),
-  primaryImageAlt: z.nullable(z.string()),
-  compareAtPrice: z.nullable(z.number()),
-  ageRangeIds: z.array(z.string()),
-  available: z.number(),
-  defaultVariantId: z.string(),
-  variantCount: z.number(),
-  badge: z.nullable(badgeSchema),
 });
 export type ProductSummary = z.output<typeof productSummarySchema>;
 
@@ -104,33 +93,23 @@ export const productDetailsSchema = z.object({
   variants: z.array(variantSchema),
 });
 
-/** Product page by slug: ProductDetailsResponseDto plus the page's fields (requested). */
+/** Product page: ProductDetailsResponseDto. */
 export const productPageDetailsSchema = z.object({
   productId: z.string(),
-  slug: z.string(),
+  categoryId: z.string(),
+  brandName: z.nullable(z.string()),
   name: z.nullable(z.string()),
   description: z.nullable(z.string()),
-  care: z.nullable(z.string()),
-  certification: z.nullable(z.string()),
-  placeholderPhoto: z.boolean(),
   metaTitle: z.nullable(z.string()),
   metaDescription: z.nullable(z.string()),
   isOrganic: z.boolean(),
-  ageRangeIds: z.array(z.string()),
-  badge: z.nullable(badgeSchema),
-  categorySlug: z.string(),
-  categoryName: z.string(),
-  subcategorySlug: z.nullable(z.string()),
-  subcategoryName: z.nullable(z.string()),
-  reviewCount: z.number(),
-  ratingAverage: z.nullable(z.number()),
   variants: z.array(variantSchema),
   images: z.array(
     z.object({
       id: z.string(),
+      /** The variant the photo shows, or null for the whole product. */
+      productVariantId: z.nullable(z.string()),
       fileUrl: z.string(),
-      alt: z.string(),
-      swatch: z.nullable(z.string()),
       isPrimary: z.boolean(),
     }),
   ),

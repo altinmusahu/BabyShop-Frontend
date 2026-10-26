@@ -9,12 +9,12 @@ export function readFilters(searchParams: URLSearchParams): FilterSelection {
   return { categorie: searchParams.get('categorie'), age: searchParams.get('age') };
 }
 
-/** URL selection → API filters. An unknown category slug is ignored rather than failing. */
+/** URL selection → API filters. An unknown category id is ignored rather than failing. */
 export function toProductFilters(
   locale: Locale,
   selection: FilterSelection,
   categories: readonly Category[],
 ): ProductFilters {
-  const category = categories.find((candidate) => candidate.slug === selection.categorie);
+  const category = categories.find((candidate) => candidate.categoryId === selection.categorie);
   return { locale, categoryId: category?.categoryId, ageRange: selection.age ?? undefined };
 }

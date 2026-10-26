@@ -60,7 +60,7 @@ export type PendingPaths = {
       pageSize?: number | undefined;
     }
   >;
-  '/api/products/by-slug/{slug}': Get<Language, { slug: string }>;
+  '/api/products/{Id}': Get<Language, { Id: string }>;
   '/api/categories/by-slug/{slug}': Get<Language, { slug: string }>;
   '/api/search': Get<Language & { q: string }>;
   '/api/variants/{variantId}/stock-alerts': Send<

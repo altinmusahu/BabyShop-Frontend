@@ -14,12 +14,10 @@ import {
 import { DeliveryStep } from './DeliveryStep';
 import { ListPreview } from './ListPreview';
 import { ParentsStep } from './ParentsStep';
-import { WishesStep } from './WishesStep';
 
 const stepFields = [
   ['parent1', 'parent2', 'dueDate', 'theme'],
   ['shippingAddressId', 'deliveryPreference'],
-  [],
 ] as const;
 
 type CreateListWizardProps = {
@@ -28,7 +26,7 @@ type CreateListWizardProps = {
   onCreated: (shareCode: string) => void;
 };
 
-/** Three short steps with a live preview; nothing is saved before the last one. */
+/** Two short steps with a live preview; nothing is saved before the last one. */
 export function CreateListWizard({ userId, firstName, onCreated }: CreateListWizardProps) {
   const t = useTranslations('birthList');
   const tErrors = useTranslations('errors');
@@ -50,14 +48,13 @@ export function CreateListWizard({ userId, firstName, onCreated }: CreateListWiz
       linkOnly: true,
       shippingAddressId: '',
       deliveryPreference: 'asOffered',
-      variantIds: [],
     },
   });
   const [parent1, parent2, dueDate, message, theme] = useWatch({
     control,
     name: ['parent1', 'parent2', 'dueDate', 'message', 'theme'],
   });
-  const labels = [t('stepParents'), t('stepDelivery'), t('stepWishes')];
+  const labels = [t('stepParents'), t('stepDelivery')];
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_24rem]">
@@ -79,7 +76,6 @@ export function CreateListWizard({ userId, firstName, onCreated }: CreateListWiz
                 linkOnly: values.linkOnly,
                 deliveryPreference: values.deliveryPreference,
                 shippingAddressId: values.shippingAddressId || null,
-                variantIds: values.variantIds,
               },
               {
                 onSuccess: (created) => {
@@ -102,7 +98,6 @@ export function CreateListWizard({ userId, firstName, onCreated }: CreateListWiz
             <ParentsStep register={register} control={control} errors={formState.errors} />
           )}
           {step === 1 && <DeliveryStep userId={userId} register={register} control={control} />}
-          {step === 2 && <WishesStep register={register} />}
         </Card>
         {create.isError && (
           <Callout tint="peche" withHeart={false} role="alert">
@@ -124,7 +119,7 @@ export function CreateListWizard({ userId, firstName, onCreated }: CreateListWiz
           ) : (
             <span />
           )}
-          {step < 2 ? (
+          {step < labels.length - 1 ? (
             <Button
               size="lg"
               onClick={() => {

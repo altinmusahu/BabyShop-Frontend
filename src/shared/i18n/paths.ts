@@ -16,7 +16,7 @@ const withQuery = (path: string, query: Record<string, string | null | undefined
  */
 export const paths = {
   home: (locale: Locale) => `/${locale}`,
-  category: (locale: Locale, slug: string) => `/${locale}/c/${slug}`,
+  category: (locale: Locale, name: string) => `/${locale}/categorie/${name}`,
   product: (locale: Locale, slug: string) => `/${locale}/p/${slug}`,
   search: (locale: Locale, q?: string) => withQuery(`/${locale}/recherche`, { q }),
   sizeGuide: (locale: Locale) => `/${locale}/guide-des-tailles`,

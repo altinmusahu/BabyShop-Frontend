@@ -24,9 +24,9 @@ export function CategoryChips() {
       {categories.map((category) => (
         <Chip
           key={category.categoryId}
-          selected={selection.categorie === category.slug}
+          selected={selection.categorie === category.categoryId}
           onClick={() => {
-            select({ categorie: category.slug });
+            select({ categorie: category.categoryId });
           }}
         >
           {category.name}
