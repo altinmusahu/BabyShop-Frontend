@@ -14,8 +14,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
-    // Vite only gives the browser `VITE_*` variables; API_URL is public (the API's address) too.
-    envPrefix: ['VITE_', 'API_URL'],
+    // Only `VITE_*` reach the bundle. API_URL stays server-side: the dev proxy below and server.mjs.
+    envPrefix: ['VITE_'],
     resolve: {
       alias: { '@': fromRoot('./src') },
     },

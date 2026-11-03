@@ -1097,7 +1097,8 @@
   },
   "catalogPages": {
     "categoryMetaTitle": "{name} per bebè · babyin shop",
-    "shop": "Negozio"
+    "shop": "Negozio",
+    "shopMetaTitle": "{name} per bebè · babyin shop"
   },
   "productPage": {
     "add": "Aggiungi al carrello",

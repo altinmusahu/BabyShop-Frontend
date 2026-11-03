@@ -15,6 +15,13 @@ import {
  */
 export const shopRoutes: RouteObject[] = [
   {
+    path: 'boutique',
+    lazy: {
+      loader: async () => (await import('./routes/catalog/shopLoader')).shopLoader,
+      Component: async () => (await import('./routes/catalog/ShopPage')).ShopPage,
+    },
+  },
+  {
     path: 'c/:slug',
     lazy: {
       loader: async () => (await import('./routes/catalog/categoryLoader')).categoryLoader,

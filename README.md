@@ -25,11 +25,33 @@ The design system is at <http://localhost:5173/fr/styleguide> (development only)
 | `pnpm lint`      | ESLint, including the folder boundary rules                             |
 | `pnpm typecheck` | TypeScript, no emit                                                     |
 | `pnpm build`     | Production build in `dist/` (static files)                              |
+| `pnpm start`     | Production server (`server.mjs`): serves `dist/`, forwards `/api/*`     |
 | `pnpm api:gen`   | Regenerates `src/shared/api/schema.d.ts` from the running API's Swagger |
 | `pnpm format`    | Prettier                                                                |
 
 ## Deploy
 
-`pnpm build` produces static files. Serve `dist/` from the same origin as the API (for example from
-ASP.NET's static files, or a reverse proxy that sends `/api/*` to .NET), and answer unknown paths with
-`index.html` so client-side routes work on reload.
+The app always calls `/api/…` on its own origin. In production `pnpm start` runs `server.mjs`
+(Node built-ins only): it serves `dist/`, answers unknown paths with `index.html` so client-side
+routes work on reload, and forwards `/api/*` (body, headers and `Set-Cookie`) to `API_URL`.
+
+Why not call the API directly: on Railway the shop and the API are two `*.up.railway.app` hosts, and
+`up.railway.app` is a public suffix, so browsers treat them as two different sites. The API's
+`access_token` cookie (HttpOnly, SameSite=Lax) is then never sent on `fetch`, and every call after
+sign-in answers 401. Through the proxy the cookie is first-party, as with the Vite proxy in
+development. No CORS setup is needed.
+
+Variables:
+
+- `API_URL`: the API's origin (a trailing `/api` is ignored). Read by `server.mjs` **at start**, not
+  at build time, so changing it only needs a restart. The server exits if it is missing.
+- `PORT`: the port to listen on (default 3000; Railway sets it).
+- `VITE_*`: read by Vite **at build time** and baked into the bundle; changing one needs a rebuild.
+
+Railway uses [railway.json](railway.json): build with `pnpm build`, start with `pnpm start`, health
+check on `/`. Locally:
+
+```sh
+pnpm build
+API_URL=https://babyshop-backend-production.up.railway.app PORT=3000 pnpm start
+```

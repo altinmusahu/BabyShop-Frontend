@@ -8,6 +8,7 @@ import {
   toggle,
   type CatalogFilters,
 } from '@/features/catalog/lib/catalogFilters';
+import { CategoryFilter } from './CategoryFilter';
 import { FilterSection } from './FilterSection';
 import { PriceFilter } from './PriceFilter';
 
@@ -19,27 +20,31 @@ type FilterPanelProps = {
   idPrefix: string;
 };
 
-/** Every filter of a listing: age, size, price, colour, material, availability. */
+/** Every filter of a listing: category, age, size, price, colour, material, availability. */
 export function FilterPanel({ filters, facets, onChange, idPrefix }: FilterPanelProps) {
   const t = useTranslations('catalog');
   const { data: ageRanges = [] } = useQuery(catalogQueries.ageRanges());
 
   return (
     <div className="flex flex-col gap-7">
-      <FilterSection legend={t('filterAge')}>
-        {ageRanges.map((range) => (
-          <Checkbox
-            key={range.id}
-            id={`${idPrefix}-age-${range.code}`}
-            label={range.label ?? range.code}
-            checked={filters.ages.includes(range.code)}
-            onChange={() => {
-              onChange({ ages: toggle(filters.ages, range.code) });
-            }}
-            className="-my-1.5"
-          />
-        ))}
-      </FilterSection>
+      <CategoryFilter value={filters.category} onChange={onChange} />
+
+      {ageRanges.length > 0 && (
+        <FilterSection legend={t('filterAge')}>
+          {ageRanges.map((range) => (
+            <Checkbox
+              key={range.id}
+              id={`${idPrefix}-age-${range.code}`}
+              label={range.label ?? range.code}
+              checked={filters.ages.includes(range.code)}
+              onChange={() => {
+                onChange({ ages: toggle(filters.ages, range.code) });
+              }}
+              className="-my-1.5"
+            />
+          ))}
+        </FilterSection>
+      )}
 
       {facets && facets.sizes.length > 0 && (
         <FilterSection legend={t('filterSize')}>

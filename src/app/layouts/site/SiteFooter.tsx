@@ -1,9 +1,10 @@
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
+import { catalogQueries } from '@/features/catalog';
 import { paths } from '@/shared/i18n/paths';
 import { Container, Logo } from '@/shared/ui';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { useNavItems } from './useNavItems';
 
 const paymentMethods = ['TWINT', 'VISA', 'Mastercard', 'PostFinance', 'Facture'];
 const linkClass = 'inline-block py-1 text-encre/80 hover:text-deep';
@@ -17,9 +18,15 @@ type Column = {
 export function SiteFooter() {
   const t = useTranslations('site');
   const locale = useLocale();
-  const shop = useNavItems().filter(
-    (item) => !['eveil', 'balade'].some((slug) => item.href.endsWith(`/${slug}`)),
-  );
+  const { data: categories = [] } = useQuery(catalogQueries.categories(locale));
+  const shop = [
+    { href: paths.shop(locale), label: t('tabShop') },
+    ...categories.map((category) => ({
+      href: paths.shop(locale, category.categoryId),
+      label: category.name,
+    })),
+    { href: paths.birthList(locale), label: t('birthList') },
+  ];
 
   const columns: Column[] = [
     { id: 'shop', title: t('footerShop'), links: shop },

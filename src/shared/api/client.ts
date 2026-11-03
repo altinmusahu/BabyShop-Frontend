@@ -1,15 +1,16 @@
 import createClient, { type ClientOptions, type Middleware } from 'openapi-fetch';
 import { z } from 'zod/mini';
-import { env } from '@/shared/config/env';
 import { toApiError } from './errors';
 import type { PendingPaths } from './pending';
 import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  // In development the Vite proxy forwards same-origin /api to API_URL; a build calls it directly.
-  baseUrl: (import.meta.env.PROD && env.API_URL) || window.location.origin,
-  // The API keeps the sign-in in its `access_token` cookie: send it, also cross-origin.
+  // Always the shop's own origin: Vite (development) and server.mjs (production) forward /api to
+  // the API. Calling the API host directly would be cross-site on Railway (`up.railway.app` is a
+  // public suffix), and the browser never sends the SameSite=Lax `access_token` cookie there.
+  baseUrl: window.location.origin,
+  // The API keeps the sign-in in its HttpOnly `access_token` cookie: send it with every call.
   credentials: 'include',
 };
 

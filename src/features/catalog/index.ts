@@ -29,6 +29,7 @@ export { ShopByAge } from './components/ShopByAge';
 export { SizeGuideTable } from './components/SizeGuideTable';
 export { VariantPickerDialog } from './components/VariantPickerDialog';
 export { useAgesLabel } from './hooks/useAgesLabel';
+export { useCatalogFilters } from './hooks/useCatalogFilters';
 export { useVariantSelection } from './hooks/useVariantSelection';
 export { readCatalogFilters, toCatalogQuery } from './lib/catalogFilters';
 export { readFilters, toProductFilters } from './lib/filters';

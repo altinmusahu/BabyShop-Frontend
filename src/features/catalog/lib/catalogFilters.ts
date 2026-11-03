@@ -9,9 +9,11 @@ export type Availability = (typeof availabilityOptions)[number];
 
 /**
  * A listing's filters as they appear in the URL, so a filtered view can be shared:
- * `?sous=bodies&age=0-3,3-6&taille=50/56&prix=60&couleur=blanc&matiere=coton-bio&dispo=stock&tri=prix-asc&page=2`.
+ * `?categorie=<id>&sous=bodies&age=0-3,3-6&taille=50/56&prix=60&couleur=blanc&matiere=coton-bio&dispo=stock&tri=prix-asc&page=2`.
  */
 export type CatalogFilters = {
+  /** The API's `categoryId` (the shop's category chips). */
+  category: string | null;
   subcategory: string | null;
   ages: string[];
   sizes: string[];
@@ -24,6 +26,7 @@ export type CatalogFilters = {
 };
 
 export const emptyFilters: CatalogFilters = {
+  category: null,
   subcategory: null,
   ages: [],
   sizes: [],
@@ -47,6 +50,7 @@ export function readCatalogFilters(params: URLSearchParams): CatalogFilters {
   const page = Number(params.get('page'));
   const sort = params.get('tri');
   return {
+    category: params.get('categorie'),
     subcategory: params.get('sous'),
     ages: readList(params, 'age'),
     sizes: readList(params, 'taille'),
@@ -66,6 +70,7 @@ export function writeCatalogFilters(filters: CatalogFilters, base?: URLSearchPar
     if (value) params.set(name, value);
     else params.delete(name);
   };
+  set('categorie', filters.category);
   set('sous', filters.subcategory);
   set('age', filters.ages.join(','));
   set('taille', filters.sizes.join(','));
@@ -88,6 +93,7 @@ export function toCatalogQuery(
   return {
     locale,
     category: scope.category,
+    categoryId: filters.category ?? undefined,
     q: scope.q,
     subcategory: filters.subcategory ?? undefined,
     ages: filters.ages,
@@ -103,7 +109,7 @@ export function toCatalogQuery(
   };
 }
 
-/** How many filters are on (the sub-category and sorting are not counted). */
+/** How many filters are on (the category, sub-category and sorting are not counted). */
 export function activeFilterCount(filters: CatalogFilters): number {
   return (
     filters.ages.length +

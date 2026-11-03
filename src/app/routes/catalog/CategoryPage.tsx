@@ -30,7 +30,7 @@ export function CategoryPage() {
       <Breadcrumbs
         items={[
           { label: t('home'), href: paths.home(locale) },
-          { label: tCatalog('shop'), href: paths.search(locale) },
+          { label: tCatalog('shop'), href: paths.shop(locale) },
           { label: category.data?.name ?? '…' },
         ]}
       />

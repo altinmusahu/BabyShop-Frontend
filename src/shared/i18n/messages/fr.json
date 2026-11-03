@@ -1225,7 +1225,8 @@
   },
   "catalogPages": {
     "categoryMetaTitle": "{name} pour bébé · babyin shop",
-    "shop": "Boutique"
+    "shop": "Boutique",
+    "shopMetaTitle": "{name} pour bébé · babyin shop"
   },
   "productPage": {
     "add": "Ajouter au panier",

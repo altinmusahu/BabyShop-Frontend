@@ -12,7 +12,7 @@ export function MobileTabBar() {
   const count = useCartCount();
   const tabs = [
     { href: paths.home(locale), label: t('tabHome'), icon: <HomeIcon />, end: true },
-    { href: paths.search(locale), label: t('tabShop'), icon: <SearchIcon />, end: false },
+    { href: paths.shop(locale), label: t('tabShop'), icon: <SearchIcon />, end: false },
     { href: paths.favorites(locale), label: t('favorites'), icon: <HeartIcon />, end: false },
     { href: paths.cart(locale), label: t('tabCart', { count }), icon: <BagIcon />, end: false },
     { href: paths.account(locale), label: t('account'), icon: <UserIcon />, end: true },

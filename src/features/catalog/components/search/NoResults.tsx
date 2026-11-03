@@ -32,12 +32,12 @@ export function NoResults({ q, suggestion }: { q: string; suggestion: string | n
       </p>
       <ul className="mt-6 flex flex-wrap gap-2">
         <li>
-          <ChipLink to={paths.category(locale, 'balade')} current={false}>
+          <ChipLink to={paths.shop(locale)} current={false}>
             {t('tryOutings')}
           </ChipLink>
         </li>
         <li>
-          <ChipLink to={`${paths.category(locale, 'vetements')}?dispo=nouveau`} current={false}>
+          <ChipLink to={`${paths.shop(locale)}?dispo=nouveau`} current={false}>
             {t('tryNew')}
           </ChipLink>
         </li>

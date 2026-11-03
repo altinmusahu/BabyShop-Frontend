@@ -10,6 +10,7 @@ export type ProductFilters = {
 export type CatalogQuery = {
   locale: Locale;
   category?: string | undefined;
+  categoryId?: string | undefined;
   subcategory?: string | undefined;
   q?: string | undefined;
   ages?: readonly string[] | undefined;

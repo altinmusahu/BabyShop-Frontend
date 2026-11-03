@@ -1097,7 +1097,8 @@
   },
   "catalogPages": {
     "categoryMetaTitle": "{name} für Babys · babyin shop",
-    "shop": "Shop"
+    "shop": "Shop",
+    "shopMetaTitle": "{name} für Babys · babyin shop"
   },
   "productPage": {
     "add": "In den Warenkorb",

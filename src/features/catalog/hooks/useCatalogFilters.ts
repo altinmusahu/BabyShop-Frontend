@@ -29,9 +29,14 @@ export function useCatalogFilters() {
     void navigate(hrefFor({ ...filters, page: 1, ...next }), { preventScrollReset: true });
   };
 
-  /** Removes every filter but keeps the sub-category and the sorting. */
+  /** Removes every filter but keeps the category, the sub-category and the sorting. */
   const reset = () => {
-    apply({ ...emptyFilters, subcategory: filters.subcategory, sort: filters.sort });
+    apply({
+      ...emptyFilters,
+      category: filters.category,
+      subcategory: filters.subcategory,
+      sort: filters.sort,
+    });
   };
 
   return {

@@ -97,6 +97,7 @@ export const catalogQueries = {
               query: {
                 language: query.locale,
                 category: query.category,
+                categoryId: query.categoryId,
                 subcategory: query.subcategory,
                 q: query.q,
                 ages: joined(query.ages),

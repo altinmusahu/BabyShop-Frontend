@@ -1,17 +1,11 @@
 // zod/mini: env parsing runs at start-up, so it stays out of the way of the first bundle.
 import { z } from 'zod/mini';
 
-const schema = z.object({
-  /**
-   * Origin of the .NET API. Empty means same origin (`/api`, proxied in development). Request
-   * paths already start with `/api`, so a trailing `/api` or slash here is dropped.
-   */
-  API_URL: z.pipe(
-    // Not `z.httpUrl()`: its domain check rejects `localhost`, the API's development address.
-    z._default(z.union([z.literal(''), z.url({ protocol: /^https?$/ })]), ''),
-    z.transform((url) => url.replace(/\/+$/, '').replace(/\/api$/, '')),
-  ),
-});
+/**
+ * The `VITE_*` variables the bundle reads, fixed at build time. The API's address is not one of
+ * them: the app always calls `/api` on its own origin, and `server.mjs` reads `API_URL` at start.
+ */
+const schema = z.object({});
 
 export type Env = z.output<typeof schema>;
 
