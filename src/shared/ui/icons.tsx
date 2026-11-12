@@ -98,6 +98,15 @@ export function HomeIcon({ className }: IconProps) {
   );
 }
 
+export function GiftIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <rect x="3.5" y="8.5" width="17" height="4" rx="1" />
+      <path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.5S10 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-2s-3 2-5 2z" />
+    </Icon>
+  );
+}
+
 export function LockIcon({ className }: IconProps) {
   return (
     <Icon className={className}>

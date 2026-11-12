@@ -191,6 +191,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Room for the phone tab bar (MobileTabBar) so it never hides the footer. */
+  @media (width < 64rem) {
+    body:has([data-tab-bar]) {
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+  }
+
   h1,
   h2,
   h3,

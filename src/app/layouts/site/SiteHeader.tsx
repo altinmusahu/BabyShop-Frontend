@@ -46,7 +46,7 @@ export function SiteHeader() {
                   to={item.href}
                   aria-current={item.current ? 'page' : undefined}
                   className={cn(
-                    'block rounded-full px-3.5 py-2.5 text-ui font-extrabold transition-colors hover:bg-tint-soleil',
+                    'block rounded-full px-2.5 py-2.5 text-ui font-extrabold whitespace-nowrap transition-colors hover:bg-tint-soleil xl:px-3.5',
                     item.current && 'bg-tint-soleil',
                     item.accent && 'text-coeur',
                   )}

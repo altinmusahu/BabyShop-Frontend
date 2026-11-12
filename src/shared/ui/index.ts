@@ -27,6 +27,7 @@ export {
   ChevronIcon,
   CloseIcon,
   FilterIcon,
+  GiftIcon,
   HeartIcon,
   HomeIcon,
   LockIcon,

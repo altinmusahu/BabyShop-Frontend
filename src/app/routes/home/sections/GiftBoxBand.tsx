@@ -11,7 +11,7 @@ export function GiftBoxBand() {
   const locale = useLocale();
 
   return (
-    <section aria-labelledby="gift-title" className="py-6">
+    <section id="cadeaux" aria-labelledby="gift-title" className="scroll-mt-28 py-6">
       <Band tone="soleil" className="md:grid-cols-2">
         <div>
           <p className="inline-flex items-center gap-2 eyebrow">
