@@ -11,7 +11,7 @@ export function AccountLayout() {
         <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
           <AccountNav variant="card" />
         </aside>
-        <div className="min-w-0 pb-20 lg:pb-0">
+        <div className="min-w-0">
           <Outlet />
         </div>
       </Container>

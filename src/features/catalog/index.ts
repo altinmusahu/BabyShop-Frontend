@@ -1,17 +1,19 @@
 export { catalogQueries, LISTING_PAGE_SIZE } from './api/queries';
 export type {
+  Badge,
   Category,
   CategoryDetails,
   ProductDetails,
   ProductSummary,
   Variant,
 } from './api/schemas';
+export { AgeChips } from './components/AgeChips';
 export { CatalogListing } from './components/CatalogListing';
 export { CategoryAdvice } from './components/CategoryAdvice';
 export { CategoryBubbles } from './components/CategoryBubbles';
 export { CategoryHero } from './components/CategoryHero';
 export { FeaturedProducts } from './components/FeaturedProducts';
-export { ProductGrid, ProductGridSkeleton } from './components/ProductGrid';
+export { ProductGrid, ProductGridSkeleton, type GridTile } from './components/ProductGrid';
 export { ProductDetailsAccordion } from './components/product/ProductDetailsAccordion';
 export { ProductGallery } from './components/product/ProductGallery';
 export { ProductIntro } from './components/product/ProductIntro';
@@ -31,6 +33,6 @@ export { VariantPickerDialog } from './components/VariantPickerDialog';
 export { useAgesLabel } from './hooks/useAgesLabel';
 export { useCatalogFilters } from './hooks/useCatalogFilters';
 export { useVariantSelection } from './hooks/useVariantSelection';
-export { readCatalogFilters, toCatalogQuery } from './lib/catalogFilters';
+export { readCatalogFilters, toCatalogQuery, type Sort } from './lib/catalogFilters';
 export { readFilters, toProductFilters } from './lib/filters';
 export { sizesIn } from './lib/variants';

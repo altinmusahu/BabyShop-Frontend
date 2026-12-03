@@ -28,6 +28,8 @@ type ProductCardProps = {
   available?: number;
   /** The round `+` (cart feature): adds the default variant or opens the size picker. */
   action?: ReactNode;
+  /** `sm` for dense grids and carousels (5 columns, strips). */
+  size?: 'md' | 'sm';
   className?: string;
 };
 
@@ -50,6 +52,7 @@ export function ProductCard({
   favorite,
   available,
   action,
+  size = 'md',
   className,
 }: ProductCardProps) {
   return (
@@ -82,7 +85,12 @@ export function ProductCard({
       <div className="grid grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1 px-1">
         <div className="flex min-w-0 flex-col gap-1">
           {ages && <p className="eyebrow text-deep">{ages}</p>}
-          <h3 className="text-heading font-medium [overflow-wrap:anywhere] hyphens-auto">
+          <h3
+            className={cn(
+              'font-medium [overflow-wrap:anywhere] hyphens-auto',
+              size === 'md' ? 'text-heading' : 'font-display text-body leading-tight',
+            )}
+          >
             <Link
               to={href}
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-deep"
@@ -90,7 +98,11 @@ export function ProductCard({
               {name}
             </Link>
           </h3>
-          <Price amount={amount} compareAtAmount={compareAtAmount} className="text-body" />
+          <Price
+            amount={amount}
+            compareAtAmount={compareAtAmount}
+            className={size === 'md' ? 'text-body' : 'text-ui'}
+          />
           {available !== undefined && <StockNote available={available} />}
         </div>
         {action && <div className="relative z-10">{action}</div>}
