@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { RegisterForm } from '@/features/auth';
+import { RegisterForm, SocialButtons } from '@/features/auth';
 import { paths, safeReturnPath } from '@/shared/i18n/paths';
 import { Heart, useToast } from '@/shared/ui';
 import { PageMeta } from '../PageMeta';
@@ -37,6 +37,17 @@ export function RegisterPage() {
       <PageMeta title={t('registerMetaTitle')} />
       <div className="flex flex-col gap-6">
         <h1 className="text-title">{t('registerTitle')}</h1>
+        {/* Google creates the account on the spot, already signed in. */}
+        <SocialButtons
+          returnUrl={returnTo}
+          onSignedIn={() => {
+            toast(t('signedInShort'));
+            void navigate(returnTo, { replace: true });
+          }}
+        />
+        <p className="flex items-center gap-4 text-small font-bold text-encre/70 before:h-0.5 before:flex-1 before:bg-line after:h-0.5 after:flex-1 after:bg-line">
+          {t('orWithEmail')}
+        </p>
         <RegisterForm
           onRegistered={() => {
             toast(t('accountCreatedShort'));

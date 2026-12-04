@@ -95,6 +95,7 @@ export type PendingPaths = {
   >;
   '/api/auth/reset-password': Send<'post', { token: string; password: string }>;
   '/api/auth/external/{provider}': Get<{ returnUrl: string }, { provider: string }>;
+  '/api/auth/google': Send<'post', { credential: string; preferredLanguage: string }>;
   '/api/users/me': Send<
     'put',
     { firstName: string; lastName: string; phoneNumber: string | null; preferredLanguage: string },

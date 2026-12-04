@@ -3,6 +3,7 @@ import { useLocale } from 'use-intl';
 import { api, pendingApi, unwrap, unwrapAs } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import { sessionStore } from '@/shared/api/session';
+import { disableGoogleAutoSelect } from '../lib/googleIdentity';
 import { createdSchema, externalSchema, loginResponseSchema, type LoginResponse } from './schemas';
 
 function startSession(login: LoginResponse, remember: boolean) {
@@ -111,16 +112,32 @@ export function useResetPassword() {
   });
 }
 
-/** "Continuer avec Google / Apple": the API answers with the provider's page to go to. */
+/**
+ * "Sign in with Google" (button or One Tap): the API checks Google's ID token, finds or creates the
+ * customer and sets the `access_token` cookie, exactly like the e-mail sign-in.
+ */
+export function useGoogleSignIn() {
+  const locale = useLocale();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (credential: string) => {
+      const login = await unwrapAs(
+        loginResponseSchema,
+        pendingApi.POST('/api/auth/google', { body: { credential, preferredLanguage: locale } }),
+      );
+      startSession(login, true);
+    },
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: queryKeys.account() });
+    },
+  });
+}
+
+/** "Continuer avec Apple": the API answers with the provider's page to go to. */
 export function useExternalSignIn() {
   return useMutation({
-    mutationFn: async ({
-      provider,
-      returnUrl,
-    }: {
-      provider: 'google' | 'apple';
-      returnUrl: string;
-    }) => {
+    mutationFn: async ({ provider, returnUrl }: { provider: 'apple'; returnUrl: string }) => {
       const { redirectUrl } = await unwrapAs(
         externalSchema,
         pendingApi.GET('/api/auth/external/{provider}', {
@@ -137,6 +154,8 @@ export function useSignOut() {
   const queryClient = useQueryClient();
 
   return () => {
+    // Otherwise One Tap would sign the customer straight back in with Google.
+    disableGoogleAutoSelect();
     sessionStore.set(null);
     queryClient.removeQueries({ queryKey: queryKeys.account() });
   };

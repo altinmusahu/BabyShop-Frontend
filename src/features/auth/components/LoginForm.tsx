@@ -28,7 +28,7 @@ export function LoginForm({ returnTo, onSignedIn }: LoginFormProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <SocialButtons returnUrl={returnTo} />
+      <SocialButtons returnUrl={returnTo} onSignedIn={onSignedIn} />
       <p className="flex items-center gap-4 text-small font-bold text-encre/70 before:h-0.5 before:flex-1 before:bg-line after:h-0.5 after:flex-1 after:bg-line">
         {t('orWithEmail')}
       </p>
