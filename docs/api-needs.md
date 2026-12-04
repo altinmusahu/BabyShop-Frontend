@@ -37,36 +37,37 @@ A 400 when adding more than the stock allows should say so in `detail`, for cust
 
 All of these are typed in `src/shared/api/pending.ts` and called with `pendingApi`. Money is always computed by the API; the storefront only formats it.
 
-| Method       | Path                                                                    | Used by                                                                                  |
-| ------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| GET          | `/api/products` (extra filters, below)                                  | Category listing, favourites (`ids`), "goes well with" (`relatedTo`), cart upsell        |
-| GET          | `/api/products/by-slug/{slug}?language=`                                | Product page (variants, images, care, `sizeGuide`)                                       |
-| GET          | `/api/categories/by-slug/{slug}?language=`                              | Category hero, sub-categories, advice block                                              |
-| GET          | `/api/search?language=&q=`                                              | Search page: products, categories, journal, `suggestion` ("did you mean")                |
-| POST         | `/api/variants/{variantId}/stock-alerts` `{ email }`                    | "Tell me when it's back" on a sold-out size                                              |
-| GET          | `/api/carts/{id}/quote?language=&shippingMethodId=`                     | Cart and checkout totals: subtotal, discount, shipping, gift wrap, total, VAT            |
-| PUT / DELETE | `/api/carts/{id}/coupon` `{ code }`                                     | Promotion code field (400 `detail` for an unknown or expired code)                       |
-| PUT          | `/api/carts/{id}/gift-wrap` `{ enabled }`                               | Gift-wrap option in the cart                                                             |
-| POST         | `/api/auth/forgot-password` `{ email, language }`                       | Forgot password (always 204, never reveals whether the address exists)                   |
-| POST         | `/api/auth/reset-password` `{ token, password }`                        | Reset link from the e-mail                                                               |
-| GET          | `/api/auth/external/{provider}?returnUrl=`                              | Google / Apple sign-in buttons                                                           |
-| PUT / DELETE | `/api/users/me`                                                         | Profile form, account deletion                                                           |
-| GET / PUT    | `/api/users/me/preferences`                                             | Notification switches (newsletter, age tips, stock alerts, delivery SMS)                 |
-| PUT / DELETE | `/api/users/{id}/addresses/{addressId}` (+ `/default`)                  | Address book                                                                             |
-| PUT          | `/api/users/{id}/children/{childId}`                                    | Children in the profile (nickname, due date, birth date)                                 |
-| GET          | `/api/orders/by-number/{orderNumber}?language=`                         | Order detail page (`/compte/commandes/10248`)                                            |
-| POST         | `/api/orders/lookup` `{ orderNumber, emailOrPostalCode }`               | Guest tracking form                                                                      |
-| GET          | `/api/orders/tracking/{orderNumber}?language=&code=`                    | Tracking timeline (Swiss Post events)                                                    |
-| POST         | `/api/orders` (extra fields, below)                                     | Place order at the payment step                                                          |
-| POST         | `/api/orders/{id}/payment-session` `{ method, voucherCode, returnUrl }` | Twint / card / PostFinance / invoice: hosted payment page URL (no card data in the shop) |
-| GET          | `/api/orders/{id}/invoice?language=`                                    | "Download invoice" (PDF)                                                                 |
-| POST         | `/api/returns/quote` `{ orderId, items, returnMethod }`                 | Refund amount shown before confirming a return                                           |
-| GET / POST   | `/api/returns` (`userId`; `returnMethod`, `resolution`)                 | Returns list and new-return form                                                         |
-| POST         | `/api/gift-lists` (extra fields, below)                                 | Birth-list wizard                                                                        |
-| GET          | `/api/gift-lists/search?q=`                                             | "Find a list" by parents' names                                                          |
-| POST         | `/api/gift-lists/shared/{shareCode}/contributions`                      | Contribution to a shared list                                                            |
-| GET          | `/api/journal?language=&topic=`, `/api/journal/{slug}`                  | Journal and articles                                                                     |
-| POST         | `/api/contact` (multipart with an optional photo)                       | Contact form                                                                             |
+| Method       | Path                                                                        | Used by                                                                                    |
+| ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| GET          | `/api/products` (extra filters, below)                                      | Category listing, favourites (`ids`), "goes well with" (`relatedTo`), cart upsell          |
+| GET          | `/api/products/by-slug/{slug}?language=`                                    | Product page (variants, images, care, `sizeGuide`)                                         |
+| GET          | `/api/categories/by-slug/{slug}?language=`                                  | Category hero, sub-categories, advice block                                                |
+| GET          | `/api/search?language=&q=`                                                  | Search page: products, categories, journal, `suggestion` ("did you mean")                  |
+| POST         | `/api/variants/{variantId}/stock-alerts` `{ email }`                        | "Tell me when it's back" on a sold-out size                                                |
+| GET          | `/api/carts/{id}/quote?language=&shippingMethodId=`                         | Cart and checkout totals: subtotal, discount, shipping, gift wrap, total, VAT              |
+| PUT / DELETE | `/api/carts/{id}/coupon` `{ code }`                                         | Promotion code field (400 `detail` for an unknown or expired code)                         |
+| PUT          | `/api/carts/{id}/gift-wrap` `{ enabled }`                                   | Gift-wrap option in the cart                                                               |
+| POST         | `/api/auth/forgot-password` `{ email, language }`                           | Forgot password (always 204, never reveals whether the address exists)                     |
+| POST         | `/api/auth/reset-password` `{ token, password }`                            | Reset link from the e-mail                                                                 |
+| GET          | `/api/auth/external/{provider}?returnUrl=`                                  | Apple sign-in button                                                                       |
+| POST         | `/api/auth/google` `{ credential, preferredLanguage }` → `{ userId, role }` | "Sign in with Google" button and One Tap (Google ID token; sets the `access_token` cookie) |
+| PUT / DELETE | `/api/users/me`                                                             | Profile form, account deletion                                                             |
+| GET / PUT    | `/api/users/me/preferences`                                                 | Notification switches (newsletter, age tips, stock alerts, delivery SMS)                   |
+| PUT / DELETE | `/api/users/{id}/addresses/{addressId}` (+ `/default`)                      | Address book                                                                               |
+| PUT          | `/api/users/{id}/children/{childId}`                                        | Children in the profile (nickname, due date, birth date)                                   |
+| GET          | `/api/orders/by-number/{orderNumber}?language=`                             | Order detail page (`/compte/commandes/10248`)                                              |
+| POST         | `/api/orders/lookup` `{ orderNumber, emailOrPostalCode }`                   | Guest tracking form                                                                        |
+| GET          | `/api/orders/tracking/{orderNumber}?language=&code=`                        | Tracking timeline (Swiss Post events)                                                      |
+| POST         | `/api/orders` (extra fields, below)                                         | Place order at the payment step                                                            |
+| POST         | `/api/orders/{id}/payment-session` `{ method, voucherCode, returnUrl }`     | Twint / card / PostFinance / invoice: hosted payment page URL (no card data in the shop)   |
+| GET          | `/api/orders/{id}/invoice?language=`                                        | "Download invoice" (PDF)                                                                   |
+| POST         | `/api/returns/quote` `{ orderId, items, returnMethod }`                     | Refund amount shown before confirming a return                                             |
+| GET / POST   | `/api/returns` (`userId`; `returnMethod`, `resolution`)                     | Returns list and new-return form                                                           |
+| POST         | `/api/gift-lists` (extra fields, below)                                     | Birth-list wizard                                                                          |
+| GET          | `/api/gift-lists/search?q=`                                                 | "Find a list" by parents' names                                                            |
+| POST         | `/api/gift-lists/shared/{shareCode}/contributions`                          | Contribution to a shared list                                                              |
+| GET          | `/api/journal?language=&topic=`, `/api/journal/{slug}`                      | Journal and articles                                                                       |
+| POST         | `/api/contact` (multipart with an optional photo)                           | Contact form                                                                               |
 
 ### Extra parameters and fields
 

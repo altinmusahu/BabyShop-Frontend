@@ -5,7 +5,13 @@ import { z } from 'zod/mini';
  * The `VITE_*` variables the bundle reads, fixed at build time. The API's address is not one of
  * them: the app always calls `/api` on its own origin, and `server.mjs` reads `API_URL` at start.
  */
-const schema = z.object({});
+const schema = z.object({
+  /**
+   * OAuth client id for "Sign in with Google" (`….apps.googleusercontent.com`, public). Without it
+   * the Google button and One Tap are not shown.
+   */
+  VITE_GOOGLE_CLIENT_ID: z.optional(z.string()),
+});
 
 export type Env = z.output<typeof schema>;
 
