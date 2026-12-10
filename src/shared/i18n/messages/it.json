@@ -215,7 +215,7 @@
     "footerBabyin": "babyin",
     "insurance": "Assicurazione bebè",
     "paymentLabel": "Metodi di pagamento",
-    "copyright": "© {year} babyin · Parte di Colos SA",
+    "copyright": "© {year} babyin · Parte di FRON Sàrl",
     "pricesNote": "Prezzi in CHF, IVA inclusa",
     "languages": "Lingua",
     "favorites": "Preferiti",
@@ -990,7 +990,7 @@
     "emailTitle": "E-mail",
     "emailValue": "shop@babyin.ch",
     "phoneTitle": "Telefono",
-    "phoneValue": "+41 21 000 00 00 · lun–ven, 9–17",
+    "phoneValue": "+41 78 605 37 58 · lun–ven, 9–17",
     "whatsappTitle": "WhatsApp",
     "whatsappValue": "Per una foto o una domanda veloce",
     "faqHint": "Prima di scrivere, la risposta è forse nelle nostre <link>FAQ</link>.",
@@ -1117,7 +1117,7 @@
     "value2Title": "Materiali morbidi",
     "value2Body": "Cotone bio, lana merino, legno non trattato. Le etichette sono indicate su ogni scheda.",
     "value3Title": "Un team in Svizzera",
-    "value3Body": "babyin fa parte di Colos SA. Il nostro team risponde in francese, tedesco e inglese.",
+    "value3Body": "babyin fa parte di FRON Sàrl. Il nostro team risponde in francese, tedesco e inglese.",
     "questionTitle": "Una domanda? Parliamone.",
     "questionBody": "Leggiamo ogni messaggio e rispondiamo entro 24 ore nei giorni lavorativi.",
     "write": "Ci scriva",
@@ -1190,7 +1190,7 @@
     "tocLabel": "Indice",
     "version": "Versione del {date}",
     "versionDate": "01.10.2027",
-    "imprintLine": "Note legali: Colos SA · Losanna · IDI CHE-000.000.000 · contatto: shop@babyin.ch",
+    "imprintLine": "Note legali: FRON Sàrl · Monthey · IDI CHE-233.601.153 · contatto: shop@babyin.ch",
     "documents": {
       "cgv": {
         "sections": [
@@ -1232,7 +1232,7 @@
           {
             "id": "droit",
             "title": "Diritto applicabile",
-            "body": "Si applica il diritto svizzero. Il foro è Losanna, fatti salvi i fori imperativi previsti per i consumatori."
+            "body": "Si applica il diritto svizzero. Il foro è Monthey, fatti salvi i fori imperativi previsti per i consumatori."
           }
         ]
       },
@@ -1241,7 +1241,7 @@
           {
             "id": "responsable",
             "title": "Titolare",
-            "body": "Colos SA, Losanna, è titolare del trattamento dei dati raccolti su shop.babyin.ch."
+            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Svizzera (IDI CHE-233.601.153), è titolare del trattamento dei dati raccolti su shop.babyin.ch. Per qualsiasi domanda sui suoi dati, scriva a shop@babyin.ch."
           },
           {
             "id": "donnees",
@@ -1289,12 +1289,12 @@
           {
             "id": "editeur",
             "title": "Editore",
-            "body": "Colos SA, Losanna. Iscritta nel registro di commercio del Cantone di Vaud."
+            "body": "FRON Sàrl, società a garanzia limitata, Route du Tronchet 2, 1870 Monthey, Svizzera. Iscritta nel registro di commercio del Basso Vallese (Cantone del Vallese) con il numero IDI CHE-233.601.153."
           },
           {
             "id": "contact",
             "title": "Contatto",
-            "body": "shop@babyin.ch · +41 21 000 00 00, dal lunedì al venerdì, dalle 9 alle 17."
+            "body": "shop@babyin.ch · +41 78 605 37 58, dal lunedì al venerdì, dalle 9 alle 17."
           },
           {
             "id": "hebergement",
