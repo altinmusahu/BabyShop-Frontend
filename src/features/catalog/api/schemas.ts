@@ -12,12 +12,12 @@ export const ageRangeSchema = z.object({
 });
 export type AgeRange = z.output<typeof ageRangeSchema>;
 
-/** CategoryTanslationsResponseDto. It has no slug: links and filters use `categoryId`. */
+/** CategoryTanslationsResponseDto. It has no slug: `withSlugs` adds one. */
 export const categorySchema = z.object({
   categoryId: z.string(),
   name: z.string(),
 });
-export type Category = z.output<typeof categorySchema>;
+export type Category = z.output<typeof categorySchema> & { slug: string };
 
 const tintSchema = z.enum(['peche', 'menthe', 'ciel', 'soleil', 'coeur']);
 

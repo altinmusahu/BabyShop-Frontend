@@ -33,6 +33,12 @@ export { VariantPickerDialog } from './components/VariantPickerDialog';
 export { useAgesLabel } from './hooks/useAgesLabel';
 export { useCatalogFilters } from './hooks/useCatalogFilters';
 export { useVariantSelection } from './hooks/useVariantSelection';
-export { readCatalogFilters, toCatalogQuery, type Sort } from './lib/catalogFilters';
+export {
+  readCatalogFilters,
+  toCatalogQuery,
+  writeCatalogFilters,
+  type Sort,
+} from './lib/catalogFilters';
+export { findCategory } from './lib/categorySlugs';
 export { readFilters, toProductFilters } from './lib/filters';
 export { sizesIn } from './lib/variants';

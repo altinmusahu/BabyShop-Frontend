@@ -29,14 +29,14 @@ export function CategoryBubbles() {
     <nav aria-label={t('categoriesLabel')} className="-mx-4 sm:-mx-8">
       <ul className="flex snap-x [scrollbar-width:none] gap-3 overflow-x-auto px-4 pt-1 pb-3 sm:gap-4 sm:px-8 lg:justify-between">
         {categories.map((category, index) => {
-          const selected = selection.categorie === category.categoryId;
+          const selected = selection.categorie === category.slug;
           return (
             <li key={category.categoryId} className="shrink-0 snap-start">
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => {
-                  select({ categorie: selected ? null : category.categoryId });
+                  select({ categorie: selected ? null : category.slug });
                 }}
                 className="group flex w-[4.75rem] cursor-pointer flex-col items-center gap-2 text-small font-extrabold sm:w-[5.5rem]"
               >

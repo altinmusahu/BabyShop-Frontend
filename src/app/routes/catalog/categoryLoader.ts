@@ -14,7 +14,9 @@ export async function categoryLoader({ params, request }: LoaderFunctionArgs) {
     queryClient.query(catalogQueries.ageRanges()).catch(ignore),
     queryClient
       .query(
-        catalogQueries.listing(toCatalogQuery(params.locale, { category: params.slug }, filters)),
+        catalogQueries.listing(
+          toCatalogQuery(params.locale, { category: params.slug }, filters, []),
+        ),
       )
       .catch(ignore),
   ]);

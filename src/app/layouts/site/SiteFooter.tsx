@@ -22,7 +22,7 @@ export function SiteFooter() {
   const shop = [
     { href: paths.shop(locale), label: t('tabShop') },
     ...categories.map((category) => ({
-      href: paths.shop(locale, category.categoryId),
+      href: paths.shop(locale, category.slug),
       label: category.name,
     })),
     { href: paths.birthList(locale), label: t('birthList') },

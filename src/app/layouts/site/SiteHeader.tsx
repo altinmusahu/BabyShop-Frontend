@@ -5,6 +5,7 @@ import { paths } from '@/shared/i18n/paths';
 import { cn } from '@/shared/lib/cn';
 import { CloseIcon, Container, Logo, MenuIcon } from '@/shared/ui';
 import { HeaderActions, iconButton } from './HeaderActions';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { useNavItems } from './useNavItems';
 
 /** Sticky header: menu (phones), logo, main navigation (desktop), search, favourites, account, cart. */
@@ -20,7 +21,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-line bg-papier/95 backdrop-blur-md">
-      <Container className="flex items-center gap-2 py-2 lg:gap-6">
+      <Container className="flex items-center gap-2 py-2 lg:gap-3">
         <button
           type="button"
           aria-expanded={menuOpen}
@@ -46,7 +47,7 @@ export function SiteHeader() {
                   to={item.href}
                   aria-current={item.current ? 'page' : undefined}
                   className={cn(
-                    'block rounded-full px-2.5 py-2.5 text-ui font-extrabold whitespace-nowrap transition-colors hover:bg-tint-soleil xl:px-3.5',
+                    'block rounded-full px-2.5 py-2.5 text-ui font-extrabold whitespace-nowrap transition-colors hover:bg-tint-soleil',
                     item.current && 'bg-tint-soleil',
                     item.accent && 'text-coeur',
                   )}
@@ -95,6 +96,10 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
+            {/* From tablets up, the picker sits in the header bar itself. */}
+            <div className="pt-4 sm:hidden">
+              <LanguageSwitcher onSelect={close} />
+            </div>
           </Container>
         </nav>
       )}

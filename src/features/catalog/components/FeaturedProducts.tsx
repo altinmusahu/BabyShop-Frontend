@@ -6,6 +6,7 @@ import { catalogQueries } from '../api/queries';
 import type { Badge, ProductSummary } from '../api/schemas';
 import { useHomeProducts } from '../hooks/useHomeProducts';
 import { useProductFilters } from '../hooks/useProductFilters';
+import { findCategory } from '../lib/categorySlugs';
 import { NoProducts } from './NoProducts';
 import { ProductGrid, ProductGridSkeleton, type GridTile } from './ProductGrid';
 
@@ -41,7 +42,7 @@ export function FeaturedProducts({
   const { data: ageRanges = [] } = useQuery(catalogQueries.ageRanges());
   const products = useHomeProducts();
 
-  const category = categories.find((candidate) => candidate.categoryId === selection.categorie);
+  const category = findCategory(categories, selection.categorie);
   const age = ageRanges.find((candidate) => candidate.code === selection.age);
   const filtered = [category?.name, age?.label].filter(Boolean).join(' · ');
   const heading = filtered === '' ? (title ?? t('featuredTitle')) : filtered;

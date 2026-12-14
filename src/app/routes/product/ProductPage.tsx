@@ -73,7 +73,7 @@ export function ProductPage() {
           items={[
             { label: t('home'), href: paths.home(locale) },
             ...(category
-              ? [{ label: category.name, href: paths.shop(locale, category.categoryId) }]
+              ? [{ label: category.name, href: paths.shop(locale, category.slug) }]
               : []),
             { label: data.name ?? '' },
           ]}

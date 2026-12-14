@@ -1,13 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useLocale, useTranslations } from 'use-intl';
+import { useTranslations } from 'use-intl';
 import { Button, FilterIcon, Sheet, SheetContent, SheetTrigger } from '@/shared/ui';
-import { catalogQueries } from '@/features/catalog/api/queries';
 import type { Facets } from '@/features/catalog/api/schemas';
+import { useListing } from '@/features/catalog/hooks/useListing';
 import {
   activeFilterCount,
   emptyFilters,
-  toCatalogQuery,
   type CatalogFilters,
 } from '@/features/catalog/lib/catalogFilters';
 import { FilterPanel } from './FilterPanel';
@@ -54,9 +52,8 @@ type DraftFiltersProps = Omit<MobileFilterSheetProps, 'filters'> & { initial: Ca
 /** Mounted each time the sheet opens, so the draft starts from the filters in the URL. */
 function DraftFilters({ initial, facets, scope, onApply }: DraftFiltersProps) {
   const t = useTranslations('catalog');
-  const locale = useLocale();
   const [draft, setDraft] = useState({ ...initial, page: 1 });
-  const preview = useQuery(catalogQueries.listing(toCatalogQuery(locale, scope, draft)));
+  const { listing: preview } = useListing(scope, draft);
   const total = preview.data?.totalCount;
 
   return (

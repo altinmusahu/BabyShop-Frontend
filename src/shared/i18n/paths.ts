@@ -16,9 +16,9 @@ const withQuery = (path: string, query: Record<string, string | null | undefined
  */
 export const paths = {
   home: (locale: Locale) => `/${locale}`,
-  /** Every product; `categoryId` opens it on one category. */
-  shop: (locale: Locale, categoryId?: string | null) =>
-    withQuery(`/${locale}/boutique`, { categorie: categoryId }),
+  /** Every product; a category's slug opens it on that one. */
+  shop: (locale: Locale, categorySlug?: string | null) =>
+    withQuery(`/${locale}/boutique`, { categorie: categorySlug }),
   category: (locale: Locale, name: string) => `/${locale}/categorie/${name}`,
   product: (locale: Locale, slug: string) => `/${locale}/p/${slug}`,
   search: (locale: Locale, q?: string) => withQuery(`/${locale}/recherche`, { q }),

@@ -19,8 +19,8 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
   if (categories.length === 0) return null;
 
   const options = [
-    { id: null, name: t('all') },
-    ...categories.map((category) => ({ id: category.categoryId, name: category.name })),
+    { slug: null, name: t('all') },
+    ...categories.map((category) => ({ slug: category.slug, name: category.name })),
   ];
 
   return (
@@ -28,10 +28,10 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <Chip
-            key={option.id ?? 'all'}
-            selected={value === option.id}
+            key={option.slug ?? 'all'}
+            selected={value === option.slug}
             onClick={() => {
-              onChange({ category: option.id, subcategory: null });
+              onChange({ category: option.slug, subcategory: null });
             }}
             className="min-h-10 px-3.5 text-small"
           >

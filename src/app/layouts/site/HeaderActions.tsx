@@ -4,11 +4,12 @@ import { useCurrentUser } from '@/features/auth';
 import { CartButton } from '@/features/cart';
 import { paths } from '@/shared/i18n/paths';
 import { Avatar, HeartIcon, SearchIcon, UserIcon } from '@/shared/ui';
+import { LanguageMenu } from './LanguageMenu';
 
 export const iconButton =
   'grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-tint-ciel';
 
-/** Search, favourites, account (the customer's first name once signed in) and the cart. */
+/** Language (phones: in the menu), search, favourites, account (first name once signed in), cart. */
 export function HeaderActions() {
   const t = useTranslations('site');
   const tCommon = useTranslations('common');
@@ -16,7 +17,8 @@ export function HeaderActions() {
   const { user } = useCurrentUser();
 
   return (
-    <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5">
+    <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5 lg:gap-0">
+      <LanguageMenu className="max-sm:hidden" />
       <Link to={paths.search(locale)} aria-label={tCommon('search')} className={iconButton}>
         <SearchIcon />
       </Link>

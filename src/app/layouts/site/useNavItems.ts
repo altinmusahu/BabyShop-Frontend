@@ -25,9 +25,9 @@ export function useNavItems(): NavItem[] {
   const shopItems: NavItem[] =
     categories.length > 0
       ? categories.slice(0, MAX_CATEGORIES).map((category) => ({
-          href: paths.shop(locale, category.categoryId),
+          href: paths.shop(locale, category.slug),
           label: category.name,
-          current: currentCategory === category.categoryId,
+          current: currentCategory === category.slug,
           accent: false,
         }))
       : [{ href: paths.shop(locale), label: t('tabShop'), current: onShop, accent: false }];

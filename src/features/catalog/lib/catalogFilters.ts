@@ -1,5 +1,7 @@
 import type { CatalogQuery } from '@/shared/api/keys';
 import type { Locale } from '@/shared/i18n/config';
+import type { Category } from '../api/schemas';
+import { findCategory } from './categorySlugs';
 
 export const sorts = ['populaires', 'prix-asc', 'prix-desc', 'nouveautes'] as const;
 export type Sort = (typeof sorts)[number];
@@ -9,10 +11,10 @@ export type Availability = (typeof availabilityOptions)[number];
 
 /**
  * A listing's filters as they appear in the URL, so a filtered view can be shared:
- * `?categorie=<id>&sous=bodies&age=0-3,3-6&taille=50/56&prix=60&couleur=blanc&matiere=coton-bio&dispo=stock&tri=prix-asc&page=2`.
+ * `?categorie=sommeil&sous=bodies&age=0-3,3-6&taille=50/56&prix=60&couleur=blanc&matiere=coton-bio&dispo=stock&tri=prix-asc&page=2`.
  */
 export type CatalogFilters = {
-  /** The API's `categoryId` (the shop's category chips). */
+  /** The category's slug (the shop's category chips). */
   category: string | null;
   subcategory: string | null;
   ages: string[];
@@ -84,16 +86,17 @@ export function writeCatalogFilters(filters: CatalogFilters, base?: URLSearchPar
   return params.toString().replaceAll('%2C', ',').replaceAll('%2F', '/');
 }
 
-/** URL filters → the API's listing query. */
+/** URL filters → the API's listing query. An unknown category is ignored rather than failing. */
 export function toCatalogQuery(
   locale: Locale,
   scope: { category?: string; q?: string },
   filters: CatalogFilters,
+  categories: readonly Category[],
 ): CatalogQuery {
   return {
     locale,
     category: scope.category,
-    categoryId: filters.category ?? undefined,
+    categoryId: findCategory(categories, filters.category)?.categoryId,
     q: scope.q,
     subcategory: filters.subcategory ?? undefined,
     ages: filters.ages,

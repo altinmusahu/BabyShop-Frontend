@@ -1,6 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'use-intl';
-import { CatalogListing, catalogQueries, useCatalogFilters } from '@/features/catalog';
+import {
+  CatalogListing,
+  catalogQueries,
+  findCategory,
+  useCatalogFilters,
+} from '@/features/catalog';
 import { paths } from '@/shared/i18n/paths';
 import { Breadcrumbs, Container } from '@/shared/ui';
 import { PageMeta } from '../PageMeta';
@@ -13,7 +18,7 @@ export function ShopPage() {
   const locale = useLocale();
   const { filters } = useCatalogFilters();
   const { data: categories = [] } = useQuery(catalogQueries.categories(locale));
-  const category = categories.find((candidate) => candidate.categoryId === filters.category);
+  const category = findCategory(categories, filters.category);
   const title = category?.name ?? tCatalog('shop');
 
   return (

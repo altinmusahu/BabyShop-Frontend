@@ -1,11 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { useLocale, useTranslations } from 'use-intl';
+import { useTranslations } from 'use-intl';
 import { ErrorNotice, Pagination } from '@/shared/ui';
-import { catalogQueries } from '../api/queries';
 import type { ProductSummary } from '../api/schemas';
 import { useCatalogFilters } from '../hooks/useCatalogFilters';
-import { toCatalogQuery } from '../lib/catalogFilters';
+import { useListing } from '../hooks/useListing';
 import { ActiveFilters } from './filters/ActiveFilters';
 import { FilterPanel } from './filters/FilterPanel';
 import { MobileFilterSheet } from './filters/MobileFilterSheet';
@@ -30,9 +28,8 @@ export function CatalogListing({
   footer,
 }: CatalogListingProps) {
   const t = useTranslations('catalog');
-  const locale = useLocale();
   const { filters, apply, reset, hrefForPage } = useCatalogFilters();
-  const listing = useQuery(catalogQueries.listing(toCatalogQuery(locale, scope, filters)));
+  const { listing, error, retry } = useListing(scope, filters);
   const facets = listing.data?.facets;
 
   return (
@@ -60,14 +57,9 @@ export function CatalogListing({
           />
         </div>
 
-        {listing.isError ? (
-          <ErrorNotice
-            error={listing.error}
-            onRetry={() => {
-              void listing.refetch();
-            }}
-          />
-        ) : listing.isPending ? (
+        {error ? (
+          <ErrorNotice error={error} onRetry={retry} />
+        ) : !listing.data ? (
           <ProductGridSkeleton count={6} columnCount={3} />
         ) : listing.data.items.length === 0 ? (
           <NoProducts onReset={reset} />

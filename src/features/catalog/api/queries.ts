@@ -3,6 +3,7 @@ import { z } from 'zod/mini';
 import { api, pendingApi, unwrapAs } from '@/shared/api/client';
 import { queryKeys, type CatalogQuery, type ProductFilters } from '@/shared/api/keys';
 import type { Locale } from '@/shared/i18n/config';
+import { withSlugs } from '../lib/categorySlugs';
 import {
   ageRangeSchema,
   categoryDetailsSchema,
@@ -39,10 +40,12 @@ export const catalogQueries = {
   categories: (locale: Locale) =>
     queryOptions({
       queryKey: queryKeys.categories(locale),
-      queryFn: ({ signal }) =>
-        unwrapAs(
-          z.array(categorySchema),
-          api.GET('/api/categories', { params: { query: { language: locale } }, signal }),
+      queryFn: async ({ signal }) =>
+        withSlugs(
+          await unwrapAs(
+            z.array(categorySchema),
+            api.GET('/api/categories', { params: { query: { language: locale } }, signal }),
+          ),
         ),
       staleTime: CATALOG_STALE_TIME,
     }),

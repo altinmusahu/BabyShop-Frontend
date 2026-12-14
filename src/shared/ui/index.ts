@@ -17,6 +17,12 @@ export { ColorSwatch } from './ColorSwatch';
 export { Container } from './Container';
 export { DataTable } from './DataTable';
 export { Dialog, DialogClose, DialogContent, DialogTrigger } from './Dialog';
+export {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './DropdownMenu';
 export { EmptyState } from './EmptyState';
 export { ErrorNotice } from './ErrorNotice';
 export { Field, type FieldControlProps } from './Field';
