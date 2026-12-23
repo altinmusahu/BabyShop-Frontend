@@ -1,6 +1,6 @@
 # babyin shop — storefront
 
-Customer storefront for shop.babyin.ch: a React single-page app that talks to the .NET API in
+Customer storefront for babyin.shop: a React single-page app that talks to the .NET API in
 `../BabyShop-Backend`. Rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
 
 ## Run it

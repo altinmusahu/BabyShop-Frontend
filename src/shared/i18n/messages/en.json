@@ -1189,7 +1189,7 @@
     },
     "tocLabel": "Contents",
     "version": "Version of {date}",
-    "versionDate": "01.10.2027",
+    "versionDate": "23.12.2026",
     "imprintLine": "Legal notice: FRON Sàrl · Monthey · UID CHE-233.601.153 · contact: info@babyin.shop",
     "documents": {
       "cgv": {
@@ -1197,7 +1197,7 @@
           {
             "id": "champ",
             "title": "Scope",
-            "body": "These terms apply to all orders placed on shop.babyin.ch by customers living in Switzerland and Liechtenstein."
+            "body": "These terms apply to all orders placed on babyin.shop by customers living in Switzerland and Liechtenstein."
           },
           {
             "id": "commande",
@@ -1241,7 +1241,7 @@
           {
             "id": "responsable",
             "title": "Controller",
-            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Switzerland (UID CHE-233.601.153), is responsible for processing the data collected on shop.babyin.ch. For any question about your data, write to info@babyin.shop."
+            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Switzerland (UID CHE-233.601.153), is responsible for processing the data collected on babyin.shop. For any question about your data, write to info@babyin.shop."
           },
           {
             "id": "donnees",

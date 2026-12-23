@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router';
 import { defaultLocale, locales } from '@/shared/i18n/config';
 
-const ORIGIN = 'https://shop.babyin.ch';
+const ORIGIN = 'https://babyin.shop';
 
 type PageMetaProps = { title: string; description?: string | undefined };
 

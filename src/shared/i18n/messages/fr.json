@@ -1120,7 +1120,7 @@
     },
     "tocLabel": "Sommaire",
     "version": "Version du {date}",
-    "versionDate": "01.10.2027",
+    "versionDate": "23.12.2026",
     "imprintLine": "Mentions légales : FRON Sàrl · Monthey · IDE CHE-233.601.153 · contact : info@babyin.shop",
     "documents": {
       "cgv": {
@@ -1128,7 +1128,7 @@
           {
             "id": "champ",
             "title": "Champ d’application",
-            "body": "Les présentes conditions s’appliquent à toutes les commandes passées sur shop.babyin.ch par des clients domiciliés en Suisse et au Liechtenstein."
+            "body": "Les présentes conditions s’appliquent à toutes les commandes passées sur babyin.shop par des clients domiciliés en Suisse et au Liechtenstein."
           },
           {
             "id": "commande",
@@ -1172,7 +1172,7 @@
           {
             "id": "responsable",
             "title": "Responsable",
-            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Suisse (IDE CHE-233.601.153), est responsable du traitement des données collectées sur shop.babyin.ch. Pour toute question sur vos données, écrivez à info@babyin.shop."
+            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Suisse (IDE CHE-233.601.153), est responsable du traitement des données collectées sur babyin.shop. Pour toute question sur vos données, écrivez à info@babyin.shop."
           },
           {
             "id": "donnees",

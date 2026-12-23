@@ -28,7 +28,7 @@ export function ListPreview({ parents, dueDate, message, theme }: ListPreviewPro
         )}
         {message && <p className="text-encre/80">« {message} »</p>}
         <p className="self-start rounded-full bg-white px-4 py-2 text-small font-extrabold">
-          shop.babyin.ch/liste/{listSlug(parents) || '…'}
+          babyin.shop/liste/{listSlug(parents) || '…'}
         </p>
       </div>
     </aside>
