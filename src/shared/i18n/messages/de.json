@@ -988,7 +988,7 @@
     "title": "Wir sind für Sie da",
     "lead": "Eine Frage zu einer Grösse, einer Bestellung oder zur Liste? Antwort innert 24 Stunden an Werktagen.",
     "emailTitle": "E-Mail",
-    "emailValue": "shop@babyin.ch",
+    "emailValue": "info@babyin.shop",
     "phoneTitle": "Telefon",
     "phoneValue": "+41 78 605 37 58 · Mo–Fr, 9–17 Uhr",
     "whatsappTitle": "WhatsApp",
@@ -1190,7 +1190,7 @@
     "tocLabel": "Inhalt",
     "version": "Fassung vom {date}",
     "versionDate": "01.10.2027",
-    "imprintLine": "Impressum: FRON Sàrl · Monthey · UID CHE-233.601.153 · Kontakt: shop@babyin.ch",
+    "imprintLine": "Impressum: FRON Sàrl · Monthey · UID CHE-233.601.153 · Kontakt: info@babyin.shop",
     "documents": {
       "cgv": {
         "sections": [
@@ -1241,7 +1241,7 @@
           {
             "id": "responsable",
             "title": "Verantwortliche",
-            "body": "Die FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Schweiz (UID CHE-233.601.153), ist für die Bearbeitung der auf shop.babyin.ch erhobenen Daten verantwortlich. Bei Fragen zu Ihren Daten schreiben Sie an shop@babyin.ch."
+            "body": "Die FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Schweiz (UID CHE-233.601.153), ist für die Bearbeitung der auf shop.babyin.ch erhobenen Daten verantwortlich. Bei Fragen zu Ihren Daten schreiben Sie an info@babyin.shop."
           },
           {
             "id": "donnees",
@@ -1261,7 +1261,7 @@
           {
             "id": "droits",
             "title": "Ihre Rechte",
-            "body": "Sie können Ihre Daten in Ihrem Konto einsehen, berichtigen oder löschen, oder uns an shop@babyin.ch schreiben."
+            "body": "Sie können Ihre Daten in Ihrem Konto einsehen, berichtigen oder löschen, oder uns an info@babyin.shop schreiben."
           }
         ]
       },
@@ -1294,7 +1294,7 @@
           {
             "id": "contact",
             "title": "Kontakt",
-            "body": "shop@babyin.ch · +41 78 605 37 58, Montag bis Freitag, 9 bis 17 Uhr."
+            "body": "info@babyin.shop · +41 78 605 37 58, Montag bis Freitag, 9 bis 17 Uhr."
           },
           {
             "id": "hebergement",

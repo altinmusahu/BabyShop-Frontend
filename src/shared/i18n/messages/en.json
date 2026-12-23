@@ -988,7 +988,7 @@
     "title": "We’re here for you",
     "lead": "A question about a size, an order or the list? We reply within 24 hours on working days.",
     "emailTitle": "E-mail",
-    "emailValue": "shop@babyin.ch",
+    "emailValue": "info@babyin.shop",
     "phoneTitle": "Phone",
     "phoneValue": "+41 78 605 37 58 · Mon–Fri, 9 am–5 pm",
     "whatsappTitle": "WhatsApp",
@@ -1190,7 +1190,7 @@
     "tocLabel": "Contents",
     "version": "Version of {date}",
     "versionDate": "01.10.2027",
-    "imprintLine": "Legal notice: FRON Sàrl · Monthey · UID CHE-233.601.153 · contact: shop@babyin.ch",
+    "imprintLine": "Legal notice: FRON Sàrl · Monthey · UID CHE-233.601.153 · contact: info@babyin.shop",
     "documents": {
       "cgv": {
         "sections": [
@@ -1241,7 +1241,7 @@
           {
             "id": "responsable",
             "title": "Controller",
-            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Switzerland (UID CHE-233.601.153), is responsible for processing the data collected on shop.babyin.ch. For any question about your data, write to shop@babyin.ch."
+            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Switzerland (UID CHE-233.601.153), is responsible for processing the data collected on shop.babyin.ch. For any question about your data, write to info@babyin.shop."
           },
           {
             "id": "donnees",
@@ -1261,7 +1261,7 @@
           {
             "id": "droits",
             "title": "Your rights",
-            "body": "You can view, correct or delete your data from your account, or by writing to shop@babyin.ch."
+            "body": "You can view, correct or delete your data from your account, or by writing to info@babyin.shop."
           }
         ]
       },
@@ -1294,7 +1294,7 @@
           {
             "id": "contact",
             "title": "Contact",
-            "body": "shop@babyin.ch · +41 78 605 37 58, Monday to Friday, 9 am to 5 pm."
+            "body": "info@babyin.shop · +41 78 605 37 58, Monday to Friday, 9 am to 5 pm."
           },
           {
             "id": "hebergement",

@@ -988,7 +988,7 @@
     "title": "Siamo qui per lei",
     "lead": "Una domanda su una taglia, un ordine o la lista? Risposta entro 24 ore nei giorni lavorativi.",
     "emailTitle": "E-mail",
-    "emailValue": "shop@babyin.ch",
+    "emailValue": "info@babyin.shop",
     "phoneTitle": "Telefono",
     "phoneValue": "+41 78 605 37 58 · lun–ven, 9–17",
     "whatsappTitle": "WhatsApp",
@@ -1190,7 +1190,7 @@
     "tocLabel": "Indice",
     "version": "Versione del {date}",
     "versionDate": "01.10.2027",
-    "imprintLine": "Note legali: FRON Sàrl · Monthey · IDI CHE-233.601.153 · contatto: shop@babyin.ch",
+    "imprintLine": "Note legali: FRON Sàrl · Monthey · IDI CHE-233.601.153 · contatto: info@babyin.shop",
     "documents": {
       "cgv": {
         "sections": [
@@ -1241,7 +1241,7 @@
           {
             "id": "responsable",
             "title": "Titolare",
-            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Svizzera (IDI CHE-233.601.153), è titolare del trattamento dei dati raccolti su shop.babyin.ch. Per qualsiasi domanda sui suoi dati, scriva a shop@babyin.ch."
+            "body": "FRON Sàrl, Route du Tronchet 2, 1870 Monthey, Svizzera (IDI CHE-233.601.153), è titolare del trattamento dei dati raccolti su shop.babyin.ch. Per qualsiasi domanda sui suoi dati, scriva a info@babyin.shop."
           },
           {
             "id": "donnees",
@@ -1261,7 +1261,7 @@
           {
             "id": "droits",
             "title": "I suoi diritti",
-            "body": "Può consultare, correggere o eliminare i suoi dati dal suo account, o scrivendo a shop@babyin.ch."
+            "body": "Può consultare, correggere o eliminare i suoi dati dal suo account, o scrivendo a info@babyin.shop."
           }
         ]
       },
@@ -1294,7 +1294,7 @@
           {
             "id": "contact",
             "title": "Contatto",
-            "body": "shop@babyin.ch · +41 78 605 37 58, dal lunedì al venerdì, dalle 9 alle 17."
+            "body": "info@babyin.shop · +41 78 605 37 58, dal lunedì al venerdì, dalle 9 alle 17."
           },
           {
             "id": "hebergement",
