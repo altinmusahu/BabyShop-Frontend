@@ -135,7 +135,7 @@ export type PendingPaths = {
     Language & { code?: string | undefined },
     { orderNumber: string }
   >;
-  /** Answered by server/payments.mjs (Payrexx), not by the .NET API. */
+  /** POST opens the payment page (`redirect`) or says `paid`; GET says how the payment stands. */
   '/api/orders/{id}/payment-session': Get<undefined, { id: string }> &
     Send<'post', { method: string; voucherCode: string | null; returnUrl: string }, { id: string }>;
   '/api/orders/{id}/invoice': Get<Language, { id: string }>;

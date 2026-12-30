@@ -29,7 +29,7 @@ export const paths = {
   checkoutContact: (locale: Locale) => `/${locale}/commande/coordonnees`,
   checkoutShipping: (locale: Locale) => `/${locale}/commande/livraison`,
   checkoutPayment: (locale: Locale) => `/${locale}/commande/paiement`,
-  /** `payment` says how a payment that did not go through ended (server/payments.mjs adds it too). */
+  /** `payment` says how a payment that did not go through ended (the API adds it too). */
   confirmation: (locale: Locale, orderId: string, payment?: 'echec' | 'annule') =>
     withQuery(`/${locale}/commande/merci/${orderId}`, { paiement: payment }),
 
