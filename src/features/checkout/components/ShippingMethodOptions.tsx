@@ -1,33 +1,32 @@
+import { Link } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import type { Quote, ShippingMethod } from '@/features/cart';
-import { capitalize, formatWeekdayDate } from '@/shared/lib/dates';
+import { shippingPrice, shortMethodName, type ShippingMethod } from '@/features/cart';
+import { paths } from '@/shared/i18n/paths';
 import { formatChf } from '@/shared/lib/money';
-import { ChoiceCard } from '@/shared/ui';
+import { Callout, ChoiceCard } from '@/shared/ui';
 
 type ShippingMethodOptionsProps = {
   methods: readonly ShippingMethod[];
-  quote: Quote | undefined;
+  /** The cart's subtotal: a method can be free from a certain amount. */
+  subtotal: number;
   value: string;
   onChange: (methodId: string) => void;
 };
 
-/** One card per La Poste method, priced for this cart by the API ("Offerte" or the price). */
+/** One card per La Poste method, priced for this cart ("Offerte" or the price). */
 export function ShippingMethodOptions({
   methods,
-  quote,
+  subtotal,
   value,
   onChange,
 }: ShippingMethodOptionsProps) {
   const t = useTranslations('checkout');
-  const locale = useLocale();
   const paid = methods.filter((method) => method.freeShippingThreshold !== null);
 
   return (
     <div className="flex flex-col gap-3">
       {methods.map((method) => {
-        const option = quote?.shippingOptions.find((candidate) => candidate.methodId === method.id);
-        const price = option?.price ?? method.price;
-        const day = option ? capitalize(formatWeekdayDate(option.estimatedDelivery, locale)) : null;
+        const price = shippingPrice(method, subtotal);
         return (
           <ChoiceCard
             key={method.id}
@@ -38,11 +37,7 @@ export function ShippingMethodOptions({
               onChange(method.id);
             }}
             title={method.name}
-            description={
-              method.minDeliveryDays === 1 && day && method.code !== 'POST_PICKUP'
-                ? t('deliveredOn', { day })
-                : method.description
-            }
+            description={method.description}
             aside={
               <span
                 className={
@@ -60,14 +55,29 @@ export function ShippingMethodOptions({
           {t('belowThreshold', {
             amount: formatChf(paid[0].freeShippingThreshold),
             prices: paid
-              .map(
-                (method) =>
-                  `${method.name?.replace(/^La Poste /, '') ?? ''} ${formatChf(method.price)}`,
-              )
+              .map((method) => `${shortMethodName(method.name ?? '')} ${formatChf(method.price)}`)
               .join(', '),
           })}
         </p>
       )}
     </div>
+  );
+}
+
+/** The API offers no method for this country: say so instead of leaving the card empty. */
+export function NoShippingMethods() {
+  const t = useTranslations('checkout');
+  const locale = useLocale();
+
+  return (
+    <Callout tint="peche" withHeart={false} role="status">
+      {t.rich('noMethods', {
+        contact: (chunks) => (
+          <Link to={paths.contact(locale)} className="link">
+            {chunks}
+          </Link>
+        ),
+      })}
+    </Callout>
   );
 }

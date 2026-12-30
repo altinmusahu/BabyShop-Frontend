@@ -35,7 +35,7 @@ A 400 when adding more than the stock allows should say so in `detail`, for cust
 
 ## Phase 1: missing routes and parameters
 
-All of these are typed in `src/shared/api/pending.ts` and called with `pendingApi`. Money is always computed by the API; the storefront only formats it.
+All of these are typed in `src/shared/api/pending.ts` and called with `pendingApi`. The API computes the order's total, the one that is paid. Before that, the cart and checkout show the cart's `subtotal` plus the chosen shipping method (free from its `freeShippingThreshold`).
 
 | Method       | Path                                                                        | Used by                                                                                    |
 | ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -44,9 +44,7 @@ All of these are typed in `src/shared/api/pending.ts` and called with `pendingAp
 | GET          | `/api/categories/by-slug/{slug}?language=`                                  | Category hero, sub-categories, advice block                                                |
 | GET          | `/api/search?language=&q=`                                                  | Search page: products, categories, journal, `suggestion` ("did you mean")                  |
 | POST         | `/api/variants/{variantId}/stock-alerts` `{ email }`                        | "Tell me when it's back" on a sold-out size                                                |
-| GET          | `/api/carts/{id}/quote?language=&shippingMethodId=`                         | Cart and checkout totals: subtotal, discount, shipping, gift wrap, total, VAT              |
 | PUT / DELETE | `/api/carts/{id}/coupon` `{ code }`                                         | Promotion code field (400 `detail` for an unknown or expired code)                         |
-| PUT          | `/api/carts/{id}/gift-wrap` `{ enabled }`                                   | Gift-wrap option in the cart                                                               |
 | POST         | `/api/auth/forgot-password` `{ email, language }`                           | Forgot password (always 204, never reveals whether the address exists)                     |
 | POST         | `/api/auth/reset-password` `{ token, password }`                            | Reset link from the e-mail                                                                 |
 | GET          | `/api/auth/external/{provider}?returnUrl=`                                  | Apple sign-in button                                                                       |

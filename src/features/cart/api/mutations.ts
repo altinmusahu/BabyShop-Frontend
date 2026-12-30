@@ -98,22 +98,6 @@ export function useRemoveCoupon() {
   });
 }
 
-/** Gift wrap with a hand-written card; its price comes back in the quote. */
-export function useSetGiftWrap() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ cartId, enabled }: { cartId: string; enabled: boolean }) =>
-      unwrap(
-        pendingApi.PUT('/api/carts/{id}/gift-wrap', {
-          params: { path: { id: cartId } },
-          body: { enabled },
-        }),
-      ),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.carts() }),
-  });
-}
-
 type LineChange = { cartId: string; line: CartLine };
 
 /**

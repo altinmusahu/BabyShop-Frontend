@@ -78,14 +78,8 @@ export type PendingPaths = {
       responses: NoContent;
     };
   };
-  /** Totals, discount, VAT and shipping prices, all computed by the API. */
-  '/api/carts/{id}/quote': Get<
-    Language & { shippingMethodId?: string | undefined },
-    { id: string }
-  >;
   '/api/carts/{id}/coupon': Send<'put', { code: string }, { id: string }, NoContent> &
     Send<'delete', undefined, { id: string }, NoContent>;
-  '/api/carts/{id}/gift-wrap': Send<'put', { enabled: boolean }, { id: string }, NoContent>;
 
   '/api/auth/forgot-password': Send<
     'post',

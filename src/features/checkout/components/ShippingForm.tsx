@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { useCartId, useCartQuote, useSetGiftWrap, useShippingMethods } from '@/features/cart';
+import { useCart, useShippingMethods } from '@/features/cart';
 import { paths } from '@/shared/i18n/paths';
 import { Card, CardTitle, Checkbox, Skeleton } from '@/shared/ui';
 import { StepFooter } from './StepFooter';
@@ -14,7 +14,7 @@ import {
 } from '../schemas/checkoutSchemas';
 import { AddressFields } from './AddressFields';
 import { GiftOption } from './GiftOption';
-import { ShippingMethodOptions } from './ShippingMethodOptions';
+import { NoShippingMethods, ShippingMethodOptions } from './ShippingMethodOptions';
 
 const MATERNITY = 'MATERNITY';
 const LIECHTENSTEIN = 'LIECHTENSTEIN';
@@ -24,11 +24,9 @@ export function ShippingForm() {
   const t = useTranslations('checkout');
   const locale = useLocale();
   const navigate = useNavigate();
-  const cartId = useCartId();
+  const { cart } = useCart();
   const { data: methods = [], isPending } = useShippingMethods();
   const draft = checkoutDraft.get();
-  const quote = useCartQuote(draft.selectedMethodId);
-  const giftWrap = useSetGiftWrap();
   const { register, handleSubmit, control, formState, setError } = useForm<
     ShippingValues,
     unknown,
@@ -41,7 +39,7 @@ export function ShippingForm() {
         ? { billingSame: false as const, billing: draft.shipping.billing }
         : { billingSame: true as const }),
       methodId: draft.shipping?.methodId ?? draft.selectedMethodId ?? '',
-      isGift: quote.data?.giftWrap.selected ?? draft.shipping?.isGift ?? false,
+      isGift: draft.shipping?.isGift ?? false,
       giftMessage: draft.shipping?.giftMessage ?? '',
     },
   });
@@ -105,6 +103,8 @@ export function ShippingForm() {
         <CardTitle id="method-title">{t('methodTitle')}</CardTitle>
         {isPending ? (
           <Skeleton className="h-48" />
+        ) : available.length === 0 ? (
+          <NoShippingMethods />
         ) : (
           <Controller
             control={control}
@@ -113,7 +113,7 @@ export function ShippingForm() {
               <div role="radiogroup" aria-labelledby="method-title">
                 <ShippingMethodOptions
                   methods={available}
-                  quote={quote.data}
+                  subtotal={cart?.subtotal ?? 0}
                   value={field.value}
                   onChange={(id) => {
                     field.onChange(id);
@@ -124,21 +124,14 @@ export function ShippingForm() {
             )}
           />
         )}
-        {formState.errors.methodId && (
+        {formState.errors.methodId && available.length > 0 && (
           <p role="alert" className="text-small font-bold">
             {t('chooseMethod')}
           </p>
         )}
       </Card>
 
-      <GiftOption
-        register={register}
-        checked={isGift}
-        price={quote.data?.giftWrap.price}
-        onToggle={(enabled) => {
-          if (cartId) giftWrap.mutate({ cartId, enabled });
-        }}
-      />
+      <GiftOption register={register} checked={isGift} />
 
       <StepFooter
         backHref={paths.checkoutContact(locale)}

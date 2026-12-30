@@ -47,8 +47,6 @@ export const queryKeys = {
   /** Prefix for everything about the cart, whatever the language. */
   carts: () => ['cart'] as const,
   cart: (cartId: string, locale: Locale) => ['cart', cartId, locale] as const,
-  cartQuote: (cartId: string, locale: Locale, shippingMethodId: string | null) =>
-    ['cart', cartId, 'quote', locale, shippingMethodId] as const,
   recommendations: (cartId: string, locale: Locale) =>
     ['cart', cartId, 'recommended', locale] as const,
   voucher: (code: string) => ['voucher', code] as const,

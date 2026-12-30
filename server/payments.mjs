@@ -10,12 +10,16 @@
 //   - the amount comes from the order in the API, never from the browser;
 //   - an order counts as paid only when Payrexx itself says so. A webhook only tells us to go and ask.
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createOrderEmails } from './emails/send.mjs';
+import { createShopSession } from './shopSession.mjs';
 
 const PAYREXX_API = 'https://api.payrexx.com/v1.19';
 const TIMEOUT_MS = 8_000;
 const MAX_BODY_BYTES = 256 * 1024;
 /** Minutes before an unused payment page closes. */
 const PAGE_VALIDITY = 60;
+/** How long the account's list of enabled payment methods is remembered. */
+const METHODS_TTL_MS = 10 * 60_000;
 const CURRENCY = 'CHF';
 
 /** The API's PaymentProvider enum has no `Payrexx` yet; the id's prefix tells these payments apart. */
@@ -50,6 +54,17 @@ const settledStatus = {
 };
 const failedStatuses = new Set(['cancelled', 'declined', 'error', 'expired']);
 
+/** How and when a Gateway was paid, from its successful transaction. */
+function paidTransaction(gateway) {
+  const transactions = (gateway.invoices ?? []).flatMap((invoice) => invoice.transactions ?? []);
+  const paid = transactions.find(({ status }) => status === 'confirmed') ?? transactions[0];
+  return {
+    brand: paid?.payment?.brand ?? null,
+    test: paid?.mode === 'TEST',
+    paidAt: paid?.time ?? null,
+  };
+}
+
 /** An error whose status is sent to the caller. */
 class HttpError extends Error {
   constructor(status, message) {
@@ -57,6 +72,14 @@ class HttpError extends Error {
     this.status = status;
   }
 }
+
+/** Payrexx wants `babyin`; the account's whole address (`https://babyin.payrexx.com/`) works too. */
+const instanceName = (value) =>
+  value
+    ?.trim()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/.*$/, '')
+    .replace(/\.payrexx\.com$/i, '');
 
 const cents = (amount) => Math.round(amount * 100);
 
@@ -116,7 +139,7 @@ async function call(name, url, { headers, body, ...init } = {}) {
  * @param {{ apiOrigin: string, env: Record<string, string | undefined> }} options
  */
 export function createPayments({ apiOrigin, env }) {
-  const instance = env.PAYREXX_INSTANCE?.trim();
+  const instance = instanceName(env.PAYREXX_INSTANCE);
   const apiKey = env.PAYREXX_API_KEY?.trim();
   const signingKey = env.PAYREXX_WEBHOOK_SECRET?.trim();
   const enabled = Boolean(instance && apiKey);
@@ -125,14 +148,49 @@ export function createPayments({ apiOrigin, env }) {
   }
 
   const shopApi = (path, init) => call('Shop API', new URL(path, apiOrigin), init);
+  const shopSession = createShopSession({ apiOrigin, env });
+  const sendOrderEmails = createOrderEmails({ env });
+
+  /** Only administrators may change a payment: these calls carry the server's own sign-in. */
+  async function shopApiAsAdmin(path, init) {
+    try {
+      return await shopApi(path, { ...init, headers: await shopSession.headers() });
+    } catch (error) {
+      if (error.upstreamStatus !== 401) throw error;
+      // The sign-in expired: once more with a new one.
+      return shopApi(path, { ...init, headers: await shopSession.headers({ renew: true }) });
+    }
+  }
 
   async function payrexx(path, init) {
     const url = `${PAYREXX_API}/${path}?instance=${encodeURIComponent(instance)}`;
     const answer = await call('Payrexx', url, { ...init, headers: { 'X-API-KEY': apiKey } });
     // Some errors come back as HTTP 200 with `status: "error"`.
-    const item = answer?.status === 'success' ? answer.data?.[0] : null;
-    if (!item) throw new HttpError(502, `Payrexx: ${answer?.message ?? 'unexpected answer'}`);
-    return item;
+    if (answer?.status !== 'success' || !answer.data?.length) {
+      throw new HttpError(502, `Payrexx: ${answer?.message ?? 'unexpected answer'}`);
+    }
+    return answer.data;
+  }
+
+  /**
+   * The wanted methods that the Payrexx account has. Payrexx refuses the whole payment when one is
+   * missing (American Express, say). `null` offers every enabled method.
+   */
+  let enabledMethods = { ids: new Set(), until: 0 };
+  async function availableMethods(wanted) {
+    if (!wanted) return null;
+    if (Date.now() > enabledMethods.until) {
+      try {
+        const list = await payrexx('PaymentMethod/');
+        const ids = new Set(list.map((method) => method.id));
+        enabledMethods = { ids, until: Date.now() + METHODS_TTL_MS };
+      } catch (error) {
+        console.error(`Offering every payment method: ${error.message}`);
+        return null;
+      }
+    }
+    const available = wanted.filter((id) => enabledMethods.ids.has(id));
+    return available.length > 0 ? available : null;
   }
 
   async function getOrder(orderId) {
@@ -155,7 +213,7 @@ export function createPayments({ apiOrigin, env }) {
   async function checkPayment(order, payment) {
     const gatewayId = payment.providerPaymentId.slice(ID_PREFIX.length);
     if (!/^\d+$/.test(gatewayId)) return { status: 'failed', recorded: true };
-    const gateway = await payrexx(`Gateway/${gatewayId}/`);
+    const [gateway] = await payrexx(`Gateway/${gatewayId}/`);
 
     if (gateway.referenceId !== order.id || gateway.amount !== cents(order.grandTotal)) {
       console.error(`Payrexx gateway ${gatewayId} does not match order ${order.id}: ignored.`);
@@ -168,10 +226,17 @@ export function createPayments({ apiOrigin, env }) {
     let recorded = true;
     if (payment.status !== settled) {
       try {
-        await shopApi(`/api/payments/${payment.id}/status`, {
+        const { brand, test, paidAt } = paidTransaction(gateway);
+        await shopApiAsAdmin(`/api/payments/${payment.id}/status`, {
           method: 'PUT',
-          body: { status: settled, providerStatus: gateway.status },
+          body: {
+            status: settled,
+            providerStatus: test ? `${gateway.status} (test)` : gateway.status,
+            cardBrand: brand,
+          },
         });
+        // Once, when the payment is first recorded. Not awaited: the customer should not wait for it.
+        if (settled === 'Captured') void sendOrderEmails(order, { brand, test, paidAt });
       } catch (error) {
         // The customer did pay: say so, and let the webhook's retries record it.
         recorded = false;
@@ -238,7 +303,8 @@ export function createPayments({ apiOrigin, env }) {
       country: address.countryCode,
       phone: address.phoneNumber,
     };
-    const gateway = await payrexx('Gateway/', {
+    const pm = await availableMethods(choice.pm);
+    const [gateway] = await payrexx('Gateway/', {
       method: 'POST',
       body: {
         amount,
@@ -251,7 +317,7 @@ export function createPayments({ apiOrigin, env }) {
         successRedirectUrl: page,
         failedRedirectUrl: `${page}?paiement=echec`,
         cancelRedirectUrl: `${page}?paiement=annule`,
-        ...(choice.pm && { pm: choice.pm }),
+        ...(pm && { pm }),
         fields: Object.fromEntries(
           Object.entries(prefilled)
             .filter(([, value]) => value)

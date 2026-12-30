@@ -10,7 +10,8 @@ export const cartLineSchema = z.object({
   unitPrice: z.number(),
   quantity: z.number(),
   lineTotal: z.number(),
-  imageUrl: z.nullable(z.string()),
+  /** Not sent by the API yet: the cart then shows a heart instead of the picture. */
+  imageUrl: z.optional(z.nullable(z.string())),
   productSlug: z.optional(z.nullable(z.string())),
   color: z.optional(z.nullable(z.string())),
   variantName: z.optional(z.nullable(z.string())),
@@ -20,13 +21,12 @@ export const cartLineSchema = z.object({
 });
 export type CartLine = z.output<typeof cartLineSchema>;
 
-/** CartResponseDto + the applied code and gift wrap (requested). */
+/** CartResponseDto + the applied code (requested). */
 export const cartSchema = z.object({
   id: z.string(),
   items: z.array(cartLineSchema),
   subtotal: z.number(),
   couponCode: z.optional(z.nullable(z.string())),
-  giftWrap: z.optional(z.boolean()),
 });
 export type Cart = z.output<typeof cartSchema>;
 
@@ -45,22 +45,3 @@ export const shippingMethodSchema = z.object({
   maxDeliveryDays: z.number(),
 });
 export type ShippingMethod = z.output<typeof shippingMethodSchema>;
-
-/**
- * Every amount of the summary, computed by the API (requested): the browser never adds up,
- * discounts or works out VAT.
- */
-export const quoteSchema = z.object({
-  itemCount: z.number(),
-  subtotal: z.number(),
-  discount: z.nullable(z.object({ code: z.string(), label: z.string(), amount: z.number() })),
-  giftWrap: z.object({ selected: z.boolean(), price: z.number() }),
-  shipping: z.object({ methodId: z.string(), name: z.string(), price: z.number() }),
-  shippingOptions: z.array(
-    z.object({ methodId: z.string(), price: z.number(), estimatedDelivery: z.string() }),
-  ),
-  total: z.number(),
-  vatRate: z.number(),
-  vatAmount: z.number(),
-});
-export type Quote = z.output<typeof quoteSchema>;

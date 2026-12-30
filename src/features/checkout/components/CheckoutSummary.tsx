@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { QuoteRows, useCart, useCartQuote } from '@/features/cart';
+import { TotalsRows, useCart, useCartTotals } from '@/features/cart';
 import { paths } from '@/shared/i18n/paths';
 import { Card, CardTitle, ItemThumb, Price, Skeleton } from '@/shared/ui';
 import { useCheckoutDraft } from '../hooks/useCheckoutDraft';
@@ -11,7 +11,7 @@ export function CheckoutSummary() {
   const locale = useLocale();
   const { cart } = useCart();
   const draft = useCheckoutDraft();
-  const quote = useCartQuote(draft.shipping?.methodId ?? draft.selectedMethodId);
+  const totals = useCartTotals(draft.shipping?.methodId ?? draft.selectedMethodId);
 
   return (
     <Card className="flex flex-col gap-5">
@@ -25,7 +25,7 @@ export function CheckoutSummary() {
         <ul className="flex flex-col gap-4">
           {cart.items.map((line) => (
             <li key={line.id} className="flex items-center gap-4">
-              <ItemThumb src={line.imageUrl} seed={line.productId} count={line.quantity} />
+              <ItemThumb src={line.imageUrl ?? null} seed={line.productId} count={line.quantity} />
               <div className="min-w-0 flex-1">
                 <p className="leading-tight font-bold">{line.productName}</p>
                 <p className="text-small font-bold text-encre/65">
@@ -40,11 +40,7 @@ export function CheckoutSummary() {
         <Skeleton className="h-24" />
       )}
       <div className="border-t-2 border-dashed border-line pt-4">
-        {quote.data ? (
-          <QuoteRows quote={quote.data} withMethod={draft.shipping !== null} />
-        ) : (
-          <Skeleton className="h-32" />
-        )}
+        {totals ? <TotalsRows totals={totals} /> : <Skeleton className="h-32" />}
       </div>
     </Card>
   );

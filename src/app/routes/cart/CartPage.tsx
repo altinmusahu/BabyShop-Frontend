@@ -5,16 +5,14 @@ import {
   CartRow,
   CartSummary,
   FreeShippingProgress,
-  GiftWrapOption,
   useCart,
   useCartCount,
-  useCartQuote,
+  useCartTotals,
   useFreeShippingThreshold,
 } from '@/features/cart';
 import { catalogQueries, ProductGrid } from '@/features/catalog';
 import { FavoriteLink } from '@/features/wishlist';
 import { paths } from '@/shared/i18n/paths';
-import { formatChf } from '@/shared/lib/money';
 import {
   ArrowIcon,
   buttonVariants,
@@ -26,13 +24,13 @@ import {
 import { PageMeta } from '../PageMeta';
 import { productSlots } from '../shared/productSlots';
 
-/** `/fr/panier`: lines, gift wrap, summary from the API, and what goes well with it. */
+/** `/fr/panier`: lines, summary, and what goes well with it. */
 export function CartPage() {
   const t = useTranslations('cart');
   const locale = useLocale();
   const { cart, cartId, query } = useCart();
   const count = useCartCount();
-  const quote = useCartQuote();
+  const totals = useCartTotals();
   const threshold = useFreeShippingThreshold();
   const recommended = useQuery({
     ...catalogQueries.recommendedForCart(cartId ?? '', locale),
@@ -73,7 +71,7 @@ export function CartPage() {
         <ErrorNotice error={query.error} onRetry={() => void query.refetch()} />
       ) : cartId && query.isPending ? (
         <Skeleton className="h-80" />
-      ) : empty || !cartId ? (
+      ) : empty || !cartId || !totals ? (
         <EmptyState
           title={t('emptyTitle')}
           body={t('emptyBody')}
@@ -101,7 +99,6 @@ export function CartPage() {
                 />
               ))}
             </ul>
-            {quote.data && <GiftWrapOption cartId={cartId} quote={quote.data} />}
             <Link
               to={paths.home(locale)}
               className="inline-flex link items-center gap-1.5 self-start"
@@ -113,14 +110,12 @@ export function CartPage() {
           <CartSummary
             cartId={cartId}
             couponCode={cart.couponCode}
-            quote={quote.data}
+            totals={totals}
             actions={<div className="hidden flex-col gap-3 lg:flex">{actions}</div>}
           />
           <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2 border-t-2 border-line bg-papier p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
             <Link to={paths.checkoutContact(locale)} className={buttonVariants({ size: 'lg' })}>
-              {quote.data
-                ? t('orderWithTotal', { amount: formatChf(quote.data.total) })
-                : t('placeOrder')}
+              {t('placeOrder')}
             </Link>
           </div>
         </div>

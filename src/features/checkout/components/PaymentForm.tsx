@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { useCartId, useCartQuote } from '@/features/cart';
+import { useCartId, useCartTotals } from '@/features/cart';
 import { userMessage } from '@/shared/api/errors';
 import { paths } from '@/shared/i18n/paths';
 import { formatChf } from '@/shared/lib/money';
@@ -25,7 +25,7 @@ export function PaymentForm() {
   const navigate = useNavigate();
   const draft = useCheckoutDraft();
   const cartId = useCartId();
-  const quote = useCartQuote(draft.shipping?.methodId ?? null);
+  const totals = useCartTotals(draft.shipping?.methodId ?? null);
   const place = usePlaceOrder();
   const methods = paymentMethods.filter((method) => method !== 'ApplePay' || canApplePay());
   const { register, handleSubmit, control, formState } = useForm<
@@ -36,7 +36,8 @@ export function PaymentForm() {
     resolver: zodResolver(paymentSchema),
     defaultValues: { method: draft.paymentMethod ?? 'Twint', giftCardCode: '', terms: false },
   });
-  const total = quote.data ? formatChf(quote.data.total) : '';
+  // Without its delivery price the amount would be wrong: the button then says "Payer" alone.
+  const total = totals?.shipping ? formatChf(totals.total) : '';
 
   return (
     <form
