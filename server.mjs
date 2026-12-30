@@ -13,6 +13,7 @@ import http from 'node:http';
 import https from 'node:https';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createPayments } from './server/payments.mjs';
 
 const root = fileURLToPath(new URL('./dist/', import.meta.url));
 const port = Number(process.env.PORT ?? 3000);
@@ -24,6 +25,7 @@ if (!process.env.API_URL) {
 // The proxy keeps the request path (`/api/…`), so the target is the API's origin without `/api`.
 const api = new URL(process.env.API_URL.replace(/\/+$/, '').replace(/\/api$/, ''));
 const transport = api.protocol === 'https:' ? https : http;
+const handlePayment = createPayments({ apiOrigin: api.origin, env: process.env });
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -131,7 +133,16 @@ async function serveStatic(request, response) {
 http
   .createServer((request, response) => {
     if (request.url === '/api' || request.url?.startsWith('/api/')) {
-      proxy(request, response);
+      // Payrexx routes are answered here; everything else goes to the API.
+      handlePayment(request, response)
+        .then((handled) => {
+          if (!handled) proxy(request, response);
+        })
+        .catch((error) => {
+          console.error(error);
+          if (!response.headersSent) response.writeHead(500);
+          response.end();
+        });
       return;
     }
     serveStatic(request, response).catch((error) => {

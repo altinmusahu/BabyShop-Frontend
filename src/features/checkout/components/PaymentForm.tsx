@@ -49,9 +49,10 @@ export function PaymentForm() {
           place.mutate(
             { cartId, method: values.method, giftCardCode: values.giftCardCode || null },
             {
-              onSuccess: ({ orderId, redirectUrl }) => {
-                if (!redirectUrl)
-                  void navigate(paths.confirmation(locale, orderId), { replace: true });
+              onSuccess: ({ orderId, redirectUrl, unpaid }) => {
+                if (redirectUrl) return;
+                const next = paths.confirmation(locale, orderId, unpaid ? 'echec' : undefined);
+                void navigate(next, { replace: true });
               },
             },
           );

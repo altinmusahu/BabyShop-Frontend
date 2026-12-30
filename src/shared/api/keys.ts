@@ -53,6 +53,7 @@ export const queryKeys = {
     ['cart', cartId, 'recommended', locale] as const,
   voucher: (code: string) => ['voucher', code] as const,
   order: (orderId: string, locale: Locale) => ['order', orderId, locale] as const,
+  paymentStatus: (orderId: string) => ['payment-status', orderId] as const,
   tracking: (orderNumber: string, code: string | null, locale: Locale) =>
     ['tracking', orderNumber, code, locale] as const,
   giftList: (shareCode: string, locale: Locale) => ['gift-list', shareCode, locale] as const,

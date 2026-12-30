@@ -29,7 +29,9 @@ export const paths = {
   checkoutContact: (locale: Locale) => `/${locale}/commande/coordonnees`,
   checkoutShipping: (locale: Locale) => `/${locale}/commande/livraison`,
   checkoutPayment: (locale: Locale) => `/${locale}/commande/paiement`,
-  confirmation: (locale: Locale, orderId: string) => `/${locale}/commande/merci/${orderId}`,
+  /** `payment` says how a payment that did not go through ended (server/payments.mjs adds it too). */
+  confirmation: (locale: Locale, orderId: string, payment?: 'echec' | 'annule') =>
+    withQuery(`/${locale}/commande/merci/${orderId}`, { paiement: payment }),
 
   /** `returnTo` brings the customer back where they were once signed in. */
   login: (locale: Locale, returnTo?: string) =>

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
 import { useSession } from '@/features/auth';
-import { NextSteps } from '@/features/checkout';
+import { NextSteps, PaymentPending, usePaymentOutcome } from '@/features/checkout';
 import { orderQueries, OrderTotals } from '@/features/orders';
 import { paths } from '@/shared/i18n/paths';
 import { formatOrderNumber } from '@/shared/lib/orders';
@@ -20,13 +20,14 @@ import {
 } from '@/shared/ui';
 import { PageMeta } from '../PageMeta';
 
-/** After payment: thanks, what happens next, the order, and an account in one click for guests. */
+/** After payment, once the provider confirmed it: thanks, what happens next, the order, and an account in one click for guests. */
 export function ConfirmationPage() {
   const t = useTranslations('confirmation');
   const locale = useLocale();
   const { orderId = '' } = useParams();
   const session = useSession();
   const order = useQuery(orderQueries.byId(orderId, locale));
+  const payment = usePaymentOutcome(orderId);
 
   if (order.isError) {
     return (
@@ -35,7 +36,7 @@ export function ConfirmationPage() {
       </Container>
     );
   }
-  if (order.isPending)
+  if (order.isPending || payment === 'loading')
     return (
       <Container className="py-12">
         <Skeleton className="h-96" />
@@ -43,6 +44,16 @@ export function ConfirmationPage() {
     );
   const data = order.data;
   const number = formatOrderNumber(data.orderNumber);
+
+  if (payment !== 'paid') {
+    return (
+      <Container className="py-12">
+        <PageMeta title={t('paymentMetaTitle')} />
+        <meta name="robots" content="noindex" />
+        <PaymentPending order={data} outcome={payment} />
+      </Container>
+    );
+  }
   const trackHref = session ? paths.order(locale, String(data.orderNumber)) : paths.track(locale);
 
   return (

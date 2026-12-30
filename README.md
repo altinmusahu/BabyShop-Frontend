@@ -45,8 +45,31 @@ Variables:
 
 - `API_URL`: the API's origin (a trailing `/api` is ignored). Read by `server.mjs` **at start**, not
   at build time, so changing it only needs a restart. The server exits if it is missing.
+- `PAYREXX_INSTANCE`, `PAYREXX_API_KEY`, `PAYREXX_WEBHOOK_SECRET`: online payment, see below. Also read
+  at start. Never prefix them with `VITE_`: that would publish the key in the bundle.
 - `PORT`: the port to listen on (default 3000; Railway sets it).
 - `VITE_*`: read by Vite **at build time** and baked into the bundle; changing one needs a rebuild.
+
+### Payments (Payrexx)
+
+[server/payments.mjs](server/payments.mjs) takes the payments, on the server (`server.mjs`, and the
+Vite server in development with the same variables in `.env`). It creates a Payrexx Gateway for the
+order's total, sends the customer to Payrexx's page, and records the payment in the .NET API.
+
+| Variable                 | Value                                                                       |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `PAYREXX_INSTANCE`       | The account's subdomain: `babyin` for `babyin.payrexx.com`                  |
+| `PAYREXX_API_KEY`        | The API secret                                                              |
+| `PAYREXX_WEBHOOK_SECRET` | Optional: the webhook's signing key. When set, unsigned webhooks get a 401. |
+
+Without the first two, payments are off and `/payment-session` goes to the .NET API like any other call.
+
+Webhook, in Payrexx under "Webhooks": `https://<shop domain>/api/payments/webhooks/payrexx`, type JSON,
+with retries on. It covers customers who pay and never come back to the shop. Its content is not
+trusted: the server asks Payrexx for the payment's status before recording anything.
+
+TWINT, cards (Visa, Mastercard, American Express), Apple Pay and PostFinance Pay must be enabled in the
+Payrexx account. `Invoice` and `GiftCard` are not paid through Payrexx.
 
 Railway uses [railway.json](railway.json): build with `pnpm build`, start with `pnpm start`, health
 check on `/`. Locally:

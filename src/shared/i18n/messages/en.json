@@ -823,6 +823,13 @@
     "accountCta": "Create my account",
     "summaryTitle": "Your order",
     "metaTitle": "Order confirmed · babyin shop",
+    "checkingTitle": "We’re checking your payment",
+    "checkingBody": "This takes a few seconds. The page updates by itself, so there’s no need to pay again.",
+    "unpaidTitle": "The payment didn’t go through",
+    "unpaidBody": "Your order <strong>no. {number}</strong> is waiting for you. You can try again, with the same payment method or another one.",
+    "retryPayment": "Pay {amount}",
+    "paymentHelp": "Contact us",
+    "paymentMetaTitle": "Order payment · babyin shop",
     "notFoundTitle": "We can’t find this order",
     "notFoundBody": "If you’ve just paid, your confirmation e-mail has all the details."
   },

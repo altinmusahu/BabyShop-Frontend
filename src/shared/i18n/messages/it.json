@@ -823,6 +823,13 @@
     "accountCta": "Crea il mio account",
     "summaryTitle": "Il suo ordine",
     "metaTitle": "Ordine confermato · babyin shop",
+    "checkingTitle": "Verifichiamo il suo pagamento",
+    "checkingBody": "Ci vogliono pochi secondi. Questa pagina si aggiorna da sola, non serve pagare una seconda volta.",
+    "unpaidTitle": "Il pagamento non è riuscito",
+    "unpaidBody": "Il suo ordine <strong>n. {number}</strong> la aspetta. Può riprovare, con lo stesso metodo di pagamento o con un altro.",
+    "retryPayment": "Paga {amount}",
+    "paymentHelp": "Contattarci",
+    "paymentMetaTitle": "Pagamento dell’ordine · babyin shop",
     "notFoundTitle": "Non troviamo questo ordine",
     "notFoundBody": "Se ha appena pagato, l’e-mail di conferma contiene tutti i dettagli."
   },

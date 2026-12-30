@@ -141,11 +141,9 @@ export type PendingPaths = {
     Language & { code?: string | undefined },
     { orderNumber: string }
   >;
-  '/api/orders/{id}/payment-session': Send<
-    'post',
-    { method: string; voucherCode: string | null; returnUrl: string },
-    { id: string }
-  >;
+  /** Answered by server/payments.mjs (Payrexx), not by the .NET API. */
+  '/api/orders/{id}/payment-session': Get<undefined, { id: string }> &
+    Send<'post', { method: string; voucherCode: string | null; returnUrl: string }, { id: string }>;
   '/api/orders/{id}/invoice': Get<Language, { id: string }>;
   /** Exists; needs the shop's extra fields (payment method, newsletter, gift wrap). */
   '/api/orders': Send<

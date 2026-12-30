@@ -59,7 +59,7 @@ All of these are typed in `src/shared/api/pending.ts` and called with `pendingAp
 | POST         | `/api/orders/lookup` `{ orderNumber, emailOrPostalCode }`                   | Guest tracking form                                                                        |
 | GET          | `/api/orders/tracking/{orderNumber}?language=&code=`                        | Tracking timeline (Swiss Post events)                                                      |
 | POST         | `/api/orders` (extra fields, below)                                         | Place order at the payment step                                                            |
-| POST         | `/api/orders/{id}/payment-session` `{ method, voucherCode, returnUrl }`     | Twint / card / PostFinance / invoice: hosted payment page URL (no card data in the shop)   |
+| POST         | `/api/orders/{id}/payment-session` `{ method, voucherCode, returnUrl }`     | Answered by `server/payments.mjs` (Payrexx), see below                                     |
 | GET          | `/api/orders/{id}/invoice?language=`                                        | "Download invoice" (PDF)                                                                   |
 | POST         | `/api/returns/quote` `{ orderId, items, returnMethod }`                     | Refund amount shown before confirming a return                                             |
 | GET / POST   | `/api/returns` (`userId`; `returnMethod`, `resolution`)                     | Returns list and new-return form                                                           |
@@ -81,6 +81,11 @@ All of these are typed in `src/shared/api/pending.ts` and called with `pendingAp
   already come from `/api/products/{productId}/reviews`).
 - **Place order**: `paymentMethod` (`Twint | Card | PostFinance | Invoice`), `newsletter`, the
   gift-wrap choice taken from the cart.
+- **Payments** (`server/payments.mjs`): `Payrexx` in the `PaymentProvider` enum (stored as `Manual`
+  until then, with `providerPaymentId` = `payrexx:<gateway id>`). `GET /api/payments?orderId=` must
+  return `id`, `status` and `providerPaymentId`; setting a payment to `Captured` must set the order's
+  `paymentStatus` to `Paid`. `POST /api/payments` and `PUT /api/payments/{id}/status` must only accept
+  this server and administrators.
 - **Gift list**: `parentNames[]`, `babyName`, `theme`, `deliveryPreference`
   (`asOffered | beforeDueDate`), `shippingAddressId`.
 - **Voucher**: gift cards (`CADEAU-…`) are entered in the same promotion field; the quote returns

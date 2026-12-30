@@ -3,6 +3,8 @@ export { CheckoutSummary } from './components/CheckoutSummary';
 export { ContactForm } from './components/ContactForm';
 export { NextSteps } from './components/NextSteps';
 export { PaymentForm } from './components/PaymentForm';
+export { PaymentPending } from './components/PaymentPending';
 export { ShippingForm } from './components/ShippingForm';
 export { useCheckoutDraft } from './hooks/useCheckoutDraft';
+export { usePaymentOutcome } from './hooks/usePaymentOutcome';
 export { checkoutDraft, isPaymentMethod } from './lib/checkoutDraft';
