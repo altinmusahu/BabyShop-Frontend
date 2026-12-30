@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useLocale } from 'use-intl';
 import { api, pendingApi, unwrap, unwrapAs } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
@@ -6,16 +6,26 @@ import { sessionStore } from '@/shared/api/session';
 import { disableGoogleAutoSelect } from '../lib/googleIdentity';
 import { createdSchema, externalSchema, loginResponseSchema, type LoginResponse } from './schemas';
 
-function startSession(login: LoginResponse, remember: boolean) {
+/**
+ * Whatever was cached for a previous customer must not leak into this session. Cleared before it
+ * starts: pages load the profile as soon as there is a session, and clearing would cancel that.
+ */
+function startSession(queryClient: QueryClient, login: LoginResponse, remember: boolean) {
+  queryClient.removeQueries({ queryKey: queryKeys.account() });
   sessionStore.set({ userId: login.userId, role: login.role }, { remember });
 }
 
-async function signIn(email: string, password: string, remember: boolean) {
+async function signIn(
+  queryClient: QueryClient,
+  email: string,
+  password: string,
+  remember: boolean,
+) {
   const login = await unwrapAs(
     loginResponseSchema,
     api.POST('/api/auth/login', { body: { email, password } }),
   );
-  startSession(login, remember);
+  startSession(queryClient, login, remember);
   return login;
 }
 
@@ -31,11 +41,7 @@ export function useLogin() {
       email: string;
       password: string;
       remember: boolean;
-    }) => signIn(email, password, remember),
-    // Whatever was cached for a previous customer must not leak into this session.
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: queryKeys.account() });
-    },
+    }) => signIn(queryClient, email, password, remember),
   });
 }
 
@@ -70,7 +76,7 @@ export function useRegister() {
           },
         }),
       );
-      const login = await signIn(input.email, input.password, true);
+      const login = await signIn(queryClient, input.email, input.password, true);
       if (input.child) {
         await unwrap(
           api.POST('/api/users/{id}/children', {
@@ -80,9 +86,8 @@ export function useRegister() {
         );
       }
     },
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: queryKeys.account() });
-    },
+    // The baby was recorded after the sign-in: whatever loaded in between is out of date.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.account() }),
   });
 }
 
@@ -104,10 +109,7 @@ export function useResetPassword() {
         loginResponseSchema,
         pendingApi.POST('/api/auth/reset-password', { body: { token, password } }),
       );
-      startSession(login, true);
-    },
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: queryKeys.account() });
+      startSession(queryClient, login, true);
     },
   });
 }
@@ -126,10 +128,7 @@ export function useGoogleSignIn() {
         loginResponseSchema,
         pendingApi.POST('/api/auth/google', { body: { credential, preferredLanguage: locale } }),
       );
-      startSession(login, true);
-    },
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: queryKeys.account() });
+      startSession(queryClient, login, true);
     },
   });
 }

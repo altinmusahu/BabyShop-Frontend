@@ -23,7 +23,7 @@ export async function flyHeart(from: Element): Promise<void> {
     zIndex: '100',
     pointerEvents: 'none',
     background: 'var(--color-coeur)',
-    mask: 'url(/brand/heart.png) center / contain no-repeat',
+    mask: 'url(/brand/heart.svg) center / contain no-repeat',
   });
   document.body.append(heart);
 

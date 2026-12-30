@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
-import { SocialButtons, useCurrentUser } from '@/features/auth';
+import { SocialButtons, useCurrentUser, type User } from '@/features/auth';
 import { paths } from '@/shared/i18n/paths';
 import { formatSwissPhone } from '@/shared/lib/address';
 import { Card, Checkbox, ChoiceCard, Field, Input } from '@/shared/ui';
@@ -10,23 +11,35 @@ import { StepFooter } from './StepFooter';
 import { checkoutDraft } from '../lib/checkoutDraft';
 import { contactSchema, type ContactOutput, type ContactValues } from '../schemas/checkoutSchemas';
 
+const contactOf = (user: User | null): ContactValues => ({
+  email: user?.email ?? '',
+  firstName: user?.firstName ?? '',
+  lastName: user?.lastName ?? '',
+  phone: user?.phoneNumber ? formatSwissPhone(user.phoneNumber) : '',
+  newsletter: false,
+});
+
 /** Step 2: guest or account, e-mail, name and an optional mobile number. */
 export function ContactForm() {
   const t = useTranslations('checkout');
   const locale = useLocale();
   const navigate = useNavigate();
   const { user } = useCurrentUser();
-  const saved = checkoutDraft.get().contact;
-  const { register, handleSubmit, formState } = useForm<ContactValues, unknown, ContactOutput>({
+  const { register, handleSubmit, formState, reset } = useForm<
+    ContactValues,
+    unknown,
+    ContactOutput
+  >({
     resolver: zodResolver(contactSchema),
-    defaultValues: saved ?? {
-      email: user?.email ?? '',
-      firstName: user?.firstName ?? '',
-      lastName: user?.lastName ?? '',
-      phone: user?.phoneNumber ? formatSwissPhone(user.phoneNumber) : '',
-      newsletter: false,
-    },
+    defaultValues: checkoutDraft.get().contact ?? contactOf(user),
   });
+  const { isDirty } = formState;
+
+  // Signed in on this page, or the profile loaded late: fill it in, unless the customer already typed.
+  useEffect(() => {
+    if (user && !isDirty && !checkoutDraft.get().contact) reset(contactOf(user));
+  }, [user, isDirty, reset]);
+
   const errors = formState.errors;
 
   return (

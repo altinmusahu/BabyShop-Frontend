@@ -1,7 +1,7 @@
 import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 
-const RATIO = 640 / 143;
+const RATIO = 574.5 / 197.35;
 
 type LogoProps = {
   /** Rendered width in px. The brand minimum is 110. */
@@ -10,7 +10,7 @@ type LogoProps = {
 };
 
 /**
- * The babyin logo. Clear space of half the heart on every side is built in as padding.
+ * The babyin shop logo: the bag with the heart. Clear space of half the heart on every side is built in as padding.
  * Never stretch it, outline it, or place it on a photo without a white panel.
  */
 export function Logo({ width = 160, className }: LogoProps) {
@@ -20,7 +20,7 @@ export function Logo({ width = 160, className }: LogoProps) {
   return (
     <span className={cn('inline-block p-[0.6em]', className)} style={{ fontSize: safeWidth / 16 }}>
       <img
-        src="/brand/logo.png"
+        src="/brand/logo.svg"
         alt={t('logoAlt')}
         width={safeWidth}
         height={Math.round(safeWidth / RATIO)}

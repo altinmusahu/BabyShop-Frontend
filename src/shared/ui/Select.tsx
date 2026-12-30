@@ -14,6 +14,8 @@ export function Select({ options, placeholder, triggerProps, ...props }: SelectP
   return (
     <RadixSelect.Root {...props}>
       <RadixSelect.Trigger
+        // Radix swaps this text itself: translated by the browser, the old choice would stay next to the new one.
+        translate="no"
         {...triggerProps}
         className={cn(
           inputClassName,
